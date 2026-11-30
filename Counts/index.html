@@ -147,8 +147,8 @@ function guess(){
   if(over)return;
   const w=cur;
   if(!new RegExp(`^[A-Z]{${n}}$`).test(w)){$("msg").textContent=`Type exactly ${n} letters.`;return}
-  if(!VALID[n].has(w)){$("msg").textContent="Not a valid word.";return}
-  if(!fitsMarks(w)||!fitsCounts(w)){$("msg").textContent="The word does not fit the answer.";return}
+  if(!VALID[n].has(w)){$("msg").textContent=`${w} is not a valid word.`;return}
+  if(!fitsMarks(w)||!fitsCounts(w)){$("msg").textContent=`${w} does not fit the tiles.`;return}
   tries++;
   window.scoreGuess&&window.scoreGuess(winner,"Word Counts",w===secret);
   const s=score(w);prev.push({w,s});
