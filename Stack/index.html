@@ -19,7 +19,7 @@ button{font:inherit;font-weight:600;cursor:pointer}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #msg{min-height:22px;font-weight:600;margin:2px 0 6px}
 .hid{position:absolute;width:1px;height:1px;padding:0;margin:0;border:0;opacity:0;pointer-events:none}
-svg.ic{display:block;width:100%;height:100%;overflow:visible}
+svg.ic{display:block;width:100%;height:100%;overflow:visible;clip-path:inset(3% 0 3% 0)}
 .ref{display:flex;flex-direction:column;gap:8px;align-items:center;margin:0 0 4px}
 .ref .line{display:flex;gap:4px;justify-content:center}
 .ref .rl{--w:min(34px,calc((100vw - 32px - 48px) / 13));width:var(--w);height:calc(var(--w) * 1.2);padding:calc(var(--w) * .2) calc(var(--w) * .16);background:var(--panel);border-radius:4px}
@@ -122,7 +122,7 @@ function submit(){
   if(cur.length<n){msg("Need "+n+" letters.");return}
   const w=cur.toUpperCase();
   if(!OK.has(cur)){msg(w+" is not a valid word.");return}
-  const bad=fits(w);if(bad){msg(bad);return}
+  if(fits(w)){msg(w+" does not fit the tiles.");return}
   const s=Array(n).fill(0),rem={};
   for(let i=0;i<n;i++){if(w[i]===secret[i]){s[i]=2;solved[i]=true}else rem[secret[i]]=(rem[secret[i]]||0)+1}
   for(let i=0;i<n;i++){if(s[i]!==2&&rem[w[i]]>0){s[i]=1;rem[w[i]]--}}
