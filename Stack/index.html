@@ -25,7 +25,7 @@ svg.ic{display:block;width:100%;height:100%;overflow:visible}
 .ref .rl{--w:min(34px,calc((100vw - 32px - 48px) / 13));width:var(--w);height:calc(var(--w) * 1.2);padding:calc(var(--w) * .2) calc(var(--w) * .16);background:var(--panel);border-radius:4px}
 .ref .rl.used{opacity:.4}
 .gps{display:flex;gap:12px;justify-content:center;margin:0 0 14px}
-.gp b{display:inline-block;font-size:18px;padding:3px 16px;border-radius:99px;background:var(--panel);border:1px solid var(--e);margin-bottom:6px}
+.gp b{display:inline-block;font-size:16px;color:var(--pur);padding:3px 16px;border-radius:99px;background:var(--panel);border:1px solid var(--pur);margin-bottom:6px}
 .gp div{--s:min(46vw,240px);width:var(--s);height:var(--s);background:var(--panel);border-radius:10px;padding:14%}
 #board,.hist .word{display:flex;gap:8px;justify-content:center}
 #board{margin:0 0 14px}
@@ -47,7 +47,7 @@ h1{font-size:66px;margin-bottom:12px}
 .lg{font-size:21px;padding:14px;gap:14px}
 .lg b{font-size:24px}
 .win{font-size:30px;max-width:620px}
-#msg{min-height:30px}.gp b{font-size:25px}
+#msg{min-height:30px}.gp b{font-size:22px}
 .ref .rl{--w:52px}
 .gp div{--s:340px}
 .bx{--w:80px}.hist .bx{--w:58px}
@@ -70,6 +70,8 @@ h1{font-size:66px;margin-bottom:12px}
 <script>
 const R=14,A=`A${R} ${R} 0 0`,P={A:"M6 94L50 6L94 94M24 66H76",B:"M6 6H72A22 22 0 0 1 72 50H6M72 50A22 22 0 0 1 72 94H6M6 6V94",C:`M94 6H20${A} 0 6 20V80${A} 0 20 94H94`,D:"M6 6H66A28 28 0 0 1 94 34V66A28 28 0 0 1 66 94H6Z",E:"M94 6H6V94H94M6 50H80",F:"M94 6H6V94M6 50H80",G:`M94 6H20${A} 0 6 20V80${A} 0 20 94H80${A} 0 94 80V52H52`,H:"M6 6V94M94 6V94M6 50H94",I:"M6 6H94M50 6V94M6 94H94",J:`M94 6V80${A} 1 80 94H20${A} 1 6 80V66`,K:"M6 6V94M6 50H24M82 18L24 50L82 82",L:"M6 6V94H94",M:"M6 94V6L50 56L94 6V94",N:"M6 94V6L94 94V6",O:`M20 6H80${A} 1 94 20V80${A} 1 80 94H20${A} 1 6 80V20${A} 1 20 6Z`,P:"M6 94V6H72A22 22 0 0 1 72 50H6",Q:`M20 6H80${A} 1 94 20V80${A} 1 80 94H20${A} 1 6 80V20${A} 1 20 6ZM58 58L94 94`,R:"M6 94V6H72A22 22 0 0 1 72 50H6M50 50L94 94",S:"M94 6H6V50H94V94H6",T:"M6 6H94M50 6V94",U:`M6 6V80${A} 0 20 94H80${A} 0 94 80V6`,V:"M6 6L50 94L94 6",W:"M6 6L28 94L50 40L72 94L94 6",X:"M6 6L94 94M94 6L6 94",Y:"M6 6L50 50L94 6M50 50V94",Z:"M6 6H94L6 94H94"};
 Object.assign(P,{B:"M6 6V94H86L94 86V58L86 50L94 42V14L86 6H6M6 50H86",C:"M94 6H6V94H94",D:"M6 6H84L94 16V84L84 94H6Z",G:"M94 6H6V94H94V50H54",J:"M94 6V94H6V66",K:"M6 6V94M6 50H38M94 6L38 50L94 94",O:"M14 6H86L94 14V86L86 94H14L6 86V14Z",P:"M6 94V6H86L94 14V42L86 50H6",Q:"M14 6H86L94 14V86L86 94H14L6 86V14ZM50 50L90 90",R:"M6 94V6H86L94 14V42L86 50H6M50 50L94 94",U:"M6 6V94H94V6"});
+Object.assign(P,{A:"M6 94L50 6L94 94M6 53H94",R:"M6 94V6H94V53H6M50 53L94 94",P:"M6 94V6H94V53H6",T:"M6 6H94M50 6V94",I:"M6 6H94M50 6V94M6 94H94",W:"M6 6V94L50 46L94 94V6",M:"M6 94V6L50 54L94 6V94",Y:"M6 6L50 54L94 6M50 54V94"});
+Object.assign(P,{E:"M94 6H6V94H94M6 50H94",F:"M94 6H6V94M6 50H94",N:"M6 6V94M94 6V94M9 9L91 91",W:"M6 6V94M94 6V94M8 92L50 46L92 92",M:"M6 6V94M94 6V94M8 8L50 54L92 8"});
 const WORDS={},OK=new Set();
 function getList(url){return fetch(url).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){return t.split(/\s+/).filter(Boolean)})}
 function prep(a,g){for(let n=3;n<=6;n++)WORDS[n]=[];
@@ -77,7 +79,7 @@ function prep(a,g){for(let n=3;n<=6;n++)WORDS[n]=[];
  g.forEach(w=>{if(w.length>=3&&w.length<=7)OK.add(w.toLowerCase())})}
 const $=id=>document.getElementById(id);
 const gi=$("g");
-let secret,n,solved,over,nextT,cur="",winner="",usedL=new Set(),last=null;
+let secret,n,solved,over,nextT,cur="",winner="",usedL=new Set(),last=null,absent=new Set(),must=new Set(),notAt=[];
 const lp=(c,col,sw,ns)=>`<path d="${P[c]}" fill="none" stroke-linejoin="miter" style="stroke:${col}" stroke-width="${sw}"${ns?' vector-effect="non-scaling-stroke"':''}/>`;
 const icon=(c,col)=>`<svg class="ic" viewBox="0 0 100 100" preserveAspectRatio="none">${lp(c,col,2.4,1)}</svg>`;
 $("ref").innerHTML=["ABCDEFGHIJKLM","NOPQRSTUVWXYZ"].map(l=>`<div class="line">${[...l].map(ch=>`<span class="rl" data-l="${ch}">${icon(ch,"#fff")}</span>`).join("")}</div>`).join("");
@@ -104,18 +106,28 @@ function start(){window.newRound&&window.newRound();
   clearTimeout(nextT);
   n=3+Math.floor(Math.random()*4);document.documentElement.style.setProperty("--n",n);
   const list=WORDS[n];secret=list[Math.floor(Math.random()*list.length)];OK.add(secret.toLowerCase());window.reportAnswer&&window.reportAnswer(secret);
-  secret=secret.toUpperCase();solved=Array(n).fill(false);over=false;gaveUp=false;winner="";usedL=new Set();last=null;
+  secret=secret.toUpperCase();solved=Array(n).fill(false);absent=new Set();must=new Set();notAt=Array.from({length:n},()=>new Set());over=false;gaveUp=false;winner="";usedL=new Set();last=null;
   $("hist").innerHTML="";cur="";gi.value="";gi.maxLength=n;gi.disabled=false;$("give").disabled=false;
   marks();msg("");drawBoard();gi.focus({preventScroll:true});
 }
+function fits(w){
+  for(let i=0;i<n;i++)if(solved[i]&&w[i]!==secret[i])return "Keep the purple letters in place.";
+  for(let i=0;i<n;i++)if(!solved[i]){
+    if(absent.has(w[i]))return w[i]+" is gray, it is not in the word.";
+    if(notAt[i].has(w[i]))return w[i]+" is not in spot "+(i+1)+".";}
+  for(const c of must)if(!w.includes(c))return "Use the yellow letter "+c+".";
+  return ""}
 function submit(){
   if(over)return;
   if(cur.length<n){msg("Need "+n+" letters.");return}
   const w=cur.toUpperCase();
   if(!OK.has(cur)){msg(w+" is not a valid word.");return}
+  const bad=fits(w);if(bad){msg(bad);return}
   const s=Array(n).fill(0),rem={};
   for(let i=0;i<n;i++){if(w[i]===secret[i]){s[i]=2;solved[i]=true}else rem[secret[i]]=(rem[secret[i]]||0)+1}
   for(let i=0;i<n;i++){if(s[i]!==2&&rem[w[i]]>0){s[i]=1;rem[w[i]]--}}
+  const has=new Set();for(let i=0;i<n;i++)if(s[i]>0)has.add(w[i]);
+  for(let i=0;i<n;i++){if(s[i]===1){must.add(w[i]);notAt[i].add(w[i])}else if(s[i]===0){if(has.has(w[i]))notAt[i].add(w[i]);else absent.add(w[i])}}
   $("hist").insertAdjacentHTML("afterbegin",guessRow(w,s));
   [...w].forEach(ch=>usedL.add(ch));marks();last={w,s};
   cur="";gi.value="";
