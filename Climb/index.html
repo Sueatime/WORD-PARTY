@@ -122,7 +122,7 @@ function chk(g){
  hist[lvl].forEach(h=>{const hit=new Set();[...h.g].forEach((c,i)=>{if(h.fb[i]!=='x')hit.add(c)});
   [...h.g].forEach((c,i)=>{const f=h.fb[i];if(f==='g')gr[i]=c;else if(f==='y')(pres[c]=pres[c]||new Set()).add(i);else if(!hit.has(c))ab.add(c)})});
  for(const i in gr)if(g[i]!==gr[i])return 'keep the green letters in place.';
- for(const c in pres){if(!g.includes(c))return 'use the yellow letter '+c.toUpperCase()+'.';if(pres[c].has(g.indexOf(c)))return c.toUpperCase()+' can\u2019t go in the same spot again.'}
+ for(const c in pres){if(!g.includes(c))return 'use the yellow letter '+c.toUpperCase()+'.';for(let p=0;p<g.length;p++)if(g[p]===c&&pres[c].has(p))return c.toUpperCase()+' can\u2019t go in the same spot again.'}
  for(const c of g)if(ab.has(c))return c.toUpperCase()+' is already gray.';
  if(lvl>0){
   const prev=P.w[lvl-1],used=[...new Set([...g].filter(c=>prev.includes(c)))];
