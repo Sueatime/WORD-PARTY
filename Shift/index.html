@@ -122,7 +122,7 @@ if(over||cur.length<T.length)return;
 var g=cur.join("");
 if(rows.indexOf(g)>=0){reject(g,"You already tried that word.");return}
 if(!SET[g]){reject(g,g+" is not a valid word.");return}
-if(!fits(g)){reject(g,"The word does not fit the tiles.");return}
+if(!fits(g)){reject(g,g+" does not fit the tiles.");return}
 rows.push(g);cur=[];$("msg").textContent="";
 window.playerName=liveGuesser||"";
 if(g===T){over=true;render();popup();confetti();if(liveGuesser)sendScore(liveGuesser,"Word Shift",5,true);return}
