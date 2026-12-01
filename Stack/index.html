@@ -17,15 +17,15 @@ h1{margin:0 0 8px;font-family:"Rubik Doodle Shadow","Outfit",system-ui,sans-seri
 .lg b{display:block;color:var(--ink);font-size:17px}
 button{font:inherit;font-weight:600;cursor:pointer}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-#msg{min-height:26px;font-weight:600;margin:6px 0 10px}
+#msg{min-height:22px;font-weight:600;margin:2px 0 6px}
 .hid{position:absolute;width:1px;height:1px;padding:0;margin:0;border:0;opacity:0;pointer-events:none}
 svg.ic{display:block;width:100%;height:100%;overflow:visible}
-.ref{display:flex;flex-direction:column;gap:8px;align-items:center;margin:0 0 12px}
+.ref{display:flex;flex-direction:column;gap:8px;align-items:center;margin:0 0 4px}
 .ref .line{display:flex;gap:4px;justify-content:center}
 .ref .rl{--w:min(34px,calc((100vw - 32px - 48px) / 13));width:var(--w);height:calc(var(--w) * 1.2);padding:calc(var(--w) * .2) calc(var(--w) * .16);background:var(--panel);border-radius:4px}
 .ref .rl.used{opacity:.4}
 .gps{display:flex;gap:12px;justify-content:center;margin:0 0 14px}
-.gp b{display:inline-block;font-size:13px;padding:2px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--e);margin-bottom:6px}
+.gp b{display:inline-block;font-size:18px;padding:3px 16px;border-radius:99px;background:var(--panel);border:1px solid var(--e);margin-bottom:6px}
 .gp div{--s:min(46vw,240px);width:var(--s);height:var(--s);background:var(--panel);border-radius:10px;padding:14%}
 #board,.hist .word{display:flex;gap:8px;justify-content:center}
 #board{margin:0 0 14px}
@@ -47,7 +47,7 @@ h1{font-size:66px;margin-bottom:12px}
 .lg{font-size:21px;padding:14px;gap:14px}
 .lg b{font-size:24px}
 .win{font-size:30px;max-width:620px}
-#msg{min-height:40px}
+#msg{min-height:30px}.gp b{font-size:25px}
 .ref .rl{--w:52px}
 .gp div{--s:340px}
 .bx{--w:80px}.hist .bx{--w:58px}
@@ -57,7 +57,7 @@ h1{font-size:66px;margin-bottom:12px}
 <main>
 <h1>Word Stack</h1>
 <p class="sub">The letters of a secret word are stacked into one shape. Type a word to decode the letters hidden inside.</p>
-<div class="lg"><div style="border-color:var(--pur)"><b>Purple</b>letter is decoded</div><div style="border-color:var(--y)"><b>Yellow</b>wrong spot</div><div style="border-color:var(--x)"><b>Gray</b>not in the word</div><div style="border-color:#fff"><b>White</b>still hidden</div></div>
+<div class="lg"><div style="border-color:var(--pur)"><b>Purple</b>letter is decoded</div><div style="border-color:var(--y)"><b>Yellow</b>wrong spot</div><div style="border-color:var(--x)"><b>Gray</b>not in the word</div><div style="border-color:#fff"><b>White</b>the hidden stack</div></div>
 <div class="ref" id="ref" aria-label="Glyph alphabet reference"></div>
 <div id="msg" role="status"></div>
 <div class="gps"><div class="gp"><b>Hidden Stack</b><div><svg id="tg" class="ic" viewBox="0 0 100 100"></svg></div></div><div class="gp"><b>Your Stack</b><div><svg id="yg" class="ic" viewBox="0 0 100 100"></svg></div></div></div>
@@ -68,7 +68,8 @@ h1{font-size:66px;margin-bottom:12px}
 </main>
 <script src="../live-answer.js"></script>
 <script>
-const R=14,A=`A${R} ${R} 0 0`,P={A:"M6 94L50 6L94 94M24 66H76",B:"M6 6H72A22 22 0 0 1 72 50H6M72 50A22 22 0 0 1 72 94H6M6 6V94",C:`M94 6H20${A} 0 6 20V80${A} 0 20 94H94`,D:"M6 6H66A28 28 0 0 1 94 34V66A28 28 0 0 1 66 94H6Z",E:"M94 6H6V94H94M6 50H80",F:"M94 6H6V94M6 50H80",G:`M94 6H20${A} 0 6 20V80${A} 0 20 94H80${A} 0 94 80V52H52`,H:"M6 6V94M94 6V94M6 50H94",I:"M6 6H94M50 6V94M6 94H94",J:`M94 6V80${A} 1 80 94H20${A} 1 6 80V66`,K:"M6 6V94M94 6L6 52M30 34L94 94",L:"M6 6V94H94",M:"M6 94V6L50 56L94 6V94",N:"M6 94V6L94 94V6",O:`M20 6H80${A} 1 94 20V80${A} 1 80 94H20${A} 1 6 80V20${A} 1 20 6Z`,P:"M6 94V6H72A22 22 0 0 1 72 50H6",Q:`M20 6H80${A} 1 94 20V80${A} 1 80 94H20${A} 1 6 80V20${A} 1 20 6ZM58 58L94 94`,R:"M6 94V6H72A22 22 0 0 1 72 50H6M50 50L94 94",S:"M94 6H6V50H94V94H6",T:"M6 6H94M50 6V94",U:`M6 6V80${A} 0 20 94H80${A} 0 94 80V6`,V:"M6 6L50 94L94 6",W:"M6 6L28 94L50 40L72 94L94 6",X:"M6 6L94 94M94 6L6 94",Y:"M6 6L50 50L94 6M50 50V94",Z:"M6 6H94L6 94H94"};
+const R=14,A=`A${R} ${R} 0 0`,P={A:"M6 94L50 6L94 94M24 66H76",B:"M6 6H72A22 22 0 0 1 72 50H6M72 50A22 22 0 0 1 72 94H6M6 6V94",C:`M94 6H20${A} 0 6 20V80${A} 0 20 94H94`,D:"M6 6H66A28 28 0 0 1 94 34V66A28 28 0 0 1 66 94H6Z",E:"M94 6H6V94H94M6 50H80",F:"M94 6H6V94M6 50H80",G:`M94 6H20${A} 0 6 20V80${A} 0 20 94H80${A} 0 94 80V52H52`,H:"M6 6V94M94 6V94M6 50H94",I:"M6 6H94M50 6V94M6 94H94",J:`M94 6V80${A} 1 80 94H20${A} 1 6 80V66`,K:"M6 6V94M6 50H24M82 18L24 50L82 82",L:"M6 6V94H94",M:"M6 94V6L50 56L94 6V94",N:"M6 94V6L94 94V6",O:`M20 6H80${A} 1 94 20V80${A} 1 80 94H20${A} 1 6 80V20${A} 1 20 6Z`,P:"M6 94V6H72A22 22 0 0 1 72 50H6",Q:`M20 6H80${A} 1 94 20V80${A} 1 80 94H20${A} 1 6 80V20${A} 1 20 6ZM58 58L94 94`,R:"M6 94V6H72A22 22 0 0 1 72 50H6M50 50L94 94",S:"M94 6H6V50H94V94H6",T:"M6 6H94M50 6V94",U:`M6 6V80${A} 0 20 94H80${A} 0 94 80V6`,V:"M6 6L50 94L94 6",W:"M6 6L28 94L50 40L72 94L94 6",X:"M6 6L94 94M94 6L6 94",Y:"M6 6L50 50L94 6M50 50V94",Z:"M6 6H94L6 94H94"};
+Object.assign(P,{B:"M6 6V94H86L94 86V58L86 50L94 42V14L86 6H6M6 50H86",C:"M94 6H6V94H94",D:"M6 6H84L94 16V84L84 94H6Z",G:"M94 6H6V94H94V50H54",J:"M94 6V94H6V66",K:"M6 6V94M6 50H38M94 6L38 50L94 94",O:"M14 6H86L94 14V86L86 94H14L6 86V14Z",P:"M6 94V6H86L94 14V42L86 50H6",Q:"M14 6H86L94 14V86L86 94H14L6 86V14ZM50 50L90 90",R:"M6 94V6H86L94 14V42L86 50H6M50 50L94 94",U:"M6 6V94H94V6"});
 const WORDS={},OK=new Set();
 function getList(url){return fetch(url).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){return t.split(/\s+/).filter(Boolean)})}
 function prep(a,g){for(let n=3;n<=6;n++)WORDS[n]=[];
@@ -88,7 +89,7 @@ function drawBoard(){
     if(i<cur.length)return `<div class="bx typ">${icon(cur[i].toUpperCase(),"#fff")}</div>`;
     return `<div class="bx"></div>`}).join("");
 
-  $("tg").innerHTML=[...secret].map((c,i)=>solved[i]&&!gaveUp?"":lp(c,"#fff",6)).join("");
+  $("tg").innerHTML=[...secret].map((c,i)=>lp(c,"#fff",6)).join("");
   let y="";
   if(cur)y=[...cur].map(c=>lp(c.toUpperCase(),"#fff",6)).join("");
   else if(last)y=[...last.w].map((c,i)=>lp(c,last.s[i]==2?"var(--pur)":last.s[i]==1?"var(--y)":"var(--x)",6)).join("");
