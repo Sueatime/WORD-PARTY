@@ -122,11 +122,11 @@ function guess(word,name){
   const ans=cur[2];
   if(w.length!==ans.length)return"len";
   if(w===ans){
-    if(name&&window.sendScore)window.sendScore(String(name).trim().slice(0,30),"Emoji Words",5,true);solved=true;lock();$("g").value="";draw();
+    window.scoreWin&&window.scoreWin(name,"Emoji Words",5);solved=true;lock();$("g").value="";draw();
     popup(nameOf(String(name||"").trim().slice(0,30)),ans);confetti();
     return"ok";
   }
-  flash("Not quite. Try again.");
+  window.noteAttempt&&window.noteAttempt();flash("Not quite. Try again.");
   return"wrong";
 }
 function shakeTiles(){const t=$("tiles");t.classList.remove("no");void t.offsetWidth;t.classList.add("no")}
