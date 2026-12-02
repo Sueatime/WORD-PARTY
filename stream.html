@@ -296,7 +296,7 @@
       </div>
     </div>
   </div>
-  <script src="live-config.js"></script>
+  <script src="live-config.js?v=2"></script>
   <script>
     var $ = function (i) { return document.getElementById(i) }, S = null, cur = "", EXP = "", shown = "", inMenu = false, lastHint = null;
     function poll() {
@@ -376,9 +376,8 @@
       getState().then(function (s) {
         if (!s || s.vote_ends_at) return;
         if (!(s.next_vote_at && new Date(s.next_vote_at).getTime() <= Date.now())) return;
-        var names = MENU.map(function (m) { return m[0] }).filter(function (n) { return n !== s.game }).sort(function () { return Math.random() - .5 }).slice(0, 8);
         var secs = Number(s.vote_secs) || 35;
-        return rpc("set_state", { code: code, patch: { options: names, votes: [0, 0, 0, 0, 0, 0, 0, 0], vote_ends_at: new Date(Date.now() + secs * 1000).toISOString(), log: "Vote opened after the leaderboard screens" } });
+        return rpc("set_state", { code: code, patch: { options: pickVoteOptions(s.game), votes: [0, 0, 0, 0, 0, 0, 0, 0], vote_ends_at: new Date(Date.now() + secs * 1000).toISOString(), log: "Vote opened after the leaderboard screens" } });
       }).catch(function () { });
     }
     function hookGame() {

@@ -182,7 +182,7 @@
       <p class="mu">The relay closes each vote. Keep this page open as a backup.</p>
     </div>
   </main>
-  <script src="live-config.js"></script>
+  <script src="live-config.js?v=2"></script>
   <script>
     var $ = function (i) { return document.getElementById(i) }, S = null, CODE = localStorage.getItem("wp_code") || "", busy = false, filled = false;
     function rnd(a, n) { return a.slice().sort(function () { return Math.random() - .5 }).slice(0, n) }
@@ -197,8 +197,7 @@
       }).catch(function () { });
     }
     function openVote() {
-      var names = MENU.map(function (m) { return m[0] }).filter(function (n) { return n !== S.game });
-      patch({ options: rnd(names, 8), votes: [0, 0, 0, 0, 0, 0, 0, 0], vote_ends_at: iso(Date.now() + S.vote_secs * 1000), log: "Vote opened" });
+      patch({ options: pickVoteOptions(S.game), votes: [0, 0, 0, 0, 0, 0, 0, 0], vote_ends_at: iso(Date.now() + S.vote_secs * 1000), log: "Vote opened" });
     }
     // The relay closes each vote. This page only steps in if a vote is still open 15 seconds late.
     var LATE_MS = 15000;

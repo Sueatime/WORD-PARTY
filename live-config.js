@@ -18,6 +18,18 @@ var SHORT = {follow:"Followers",fan:"Fan club members",sub:"Subscribers",mod:"Mo
 function find(n){for(var i=0;i<MENU.length;i++)if(MENU[i][0]===n)return i;return -1}
 function ic(n){var i=find(n);return i<0?"":MENU[i][1]}
 function slug(n){var i=find(n);return i<0?"":MENU[i][2]}
+function pickVoteOptions(currentGame) {
+  var names = MENU.map(function (game) { return game[0]; }).filter(function (name) {
+    return name !== currentGame;
+  });
+  for (var i = names.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var name = names[i];
+    names[i] = names[j];
+    names[j] = name;
+  }
+  return names.slice(0, 8);
+}
 function acc(n){return ACC[Math.max(0,find(n))%6]}
 function fmt(ms){ms=Math.max(0,Math.ceil(ms/1000));return Math.floor(ms/60)+":"+String(ms%60).padStart(2,"0")}
 function sb(path,opt){opt=opt||{};opt.headers={apikey:KEY,"Content-Type":"application/json"};return fetch(SB+"/rest/v1/"+path,opt).then(function(r){return r.json()})}
