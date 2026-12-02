@@ -115,7 +115,7 @@ function submit(){if(done)return;var w=inp.value.toUpperCase().replace(/[^A-Z]/g
 if(w.length<2){$("msg").textContent="Type at least 2 letters.";return}
 if(!SET[w]){$("msg").textContent=w+" is not valid.";return}
 if(hist.some(function(h){return h.w===w})){$("msg").textContent="Already guessed.";return}
-var p=pre(w),s=suf(w);hist.push({w:w,sc:p+s,n:hist.length});inp.value="";if(winner&&window.sendScore&&p+s>0)window.sendScore(winner,"Word Border",p+s,w===target);
+var p=pre(w),s=suf(w);hist.push({w:w,sc:p+s,n:hist.length});inp.value="";if(w===target){window.scoreWin&&window.scoreWin(winner,"Word Border",p+s)}else{window.noteAttempt&&window.noteAttempt();if(winner&&window.sendScore&&p+s>0)window.sendScore(winner,"Word Border",p+s,false)}
 if(w===target){done=true;draw();popup();confetti();return}
 draw();$("msg").textContent=""}
 function popup(){if(window.WinnerCard&&WinnerCard.show({game:"Word Border",name:winner,word:target,points:target.length*2})){var r0=hist;setTimeout(function(){if(done&&hist===r0&&!gaveUp)load()},WinnerCard.total()+300);return}var nm=winner;try{nm=nm||(new URLSearchParams(location.search).get("name")||window.playerName||"").trim().slice(0,30)}catch(e){}
