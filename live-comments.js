@@ -158,18 +158,30 @@
     }
   };
   // ---- scoring: 5 for the first correct viewer, 2 (once per viewer) for a guess that fits ----
+  // bonus: if the correct guess is the game's 1st or 2nd guess of the round, the winner gets 2 wins
   var scoredIn = {};
   var roundWon = false;
-  window.newRound = function () { scoredIn = {}; roundWon = false; };
-  window.scoreGuess = function (user, game, isWin) {
+  var attempts = 0;
+  var NO_BONUS = { 'Word Climb': 1 };
+  window.__bonusWin = false;
+  window.newRound = function () { scoredIn = {}; roundWon = false; attempts = 0; window.__bonusWin = false; };
+  window.noteAttempt = function () { attempts++; };
+  window.scoreWin = function (user, game, points) {
+    attempts++;
+    if (roundWon) return;
+    roundWon = true;
+    window.__bonusWin = !NO_BONUS[game] && attempts <= 2;
     user = String(user || '').trim();
     if (!user) return;
-    if (isWin) {
-      if (!roundWon) { roundWon = true; window.sendScore(user, game, 5, true); }
-    } else if (!scoredIn[user]) {
-      scoredIn[user] = true;
-      window.sendScore(user, game, 2);
-    }
+    window.sendScore(user, game, points, true);
+    if (window.__bonusWin) window.sendScore(user, game, 0, true);
+  };
+  window.scoreGuess = function (user, game, isWin) {
+    if (isWin) { window.scoreWin(user, game, 5); return; }
+    attempts++;
+    user = String(user || '').trim();
+    if (!user) return;
+    if (!scoredIn[user]) { scoredIn[user] = true; window.sendScore(user, game, 2); }
   };
   connect();
 })();
