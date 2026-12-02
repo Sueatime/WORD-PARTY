@@ -147,11 +147,11 @@ function guess(word,name,local){
   const el=cellEl(i);
   if(el.classList.contains("bad"))return"again";
   if(i===oddIdx){
-    if(name&&window.sendScore)window.sendScore(String(name).trim().slice(0,30),"Spot the Odd",5,true);over=true;el.classList.add("good");
+    window.scoreWin&&window.scoreWin(name,"Spot the Odd",5);over=true;el.classList.add("good");
     $("giveup").disabled=true;$("g").disabled=true;$("g").value="";
     popup(nameOf(String(name||"").trim().slice(0,30)),code(i));confetti();
   }else{
-    el.classList.add("bad");
+    el.classList.add("bad");window.noteAttempt&&window.noteAttempt();
     flash(`${code(i)} is not it. Try again.`);
   }
   return"ok";
