@@ -87,7 +87,8 @@
     card.appendChild(el("div", "wc-sub", o.game));
     var chips = el("div", "wc-chips");
     if (o.points) chips.appendChild(el("span", "wc-chip", BOLT + " +" + o.points + " pts"));
-    chips.appendChild(el("span", "wc-chip w", TROPHY + " +1 win"));
+    var nw = o.wins || (window.__bonusWin ? 2 : 1);
+    chips.appendChild(el("span", "wc-chip w", TROPHY + " +" + nw + (nw > 1 ? " wins" : " win")));
     card.appendChild(chips);
     card.appendChild(dots(0));
   }
