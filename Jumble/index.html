@@ -124,9 +124,9 @@ e.target.value=typ;$("ans").classList.remove("wrong");paint();check()});
 function check(){if(over||typ.length!==free())return;
 const f=layout().join("");
 if(isWord(f))solve(f);
-else{const t=$("ans");void t.offsetWidth;t.classList.add("wrong");
+else{window.noteAttempt&&window.noteAttempt();const t=$("ans");void t.offsetWidth;t.classList.add("wrong");
 $("msg").textContent=[...f].sort().join("")!==[...wd].sort().join("")?"Use exactly the letters shown above.":`"${f}" isn't a word. Try again!`}}
-function solve(f,who){if(who&&window.sendScore)window.sendScore(who,"Word Jumble",5,true);shown=f;end();paint();popup(nameOf(who),f);confetti()}
+function solve(f,who){window.scoreWin&&window.scoreWin(who,"Word Jumble",5);shown=f;end();paint();popup(nameOf(who),f);confetti()}
 $("hint").onclick=()=>{if(over)return;const m=$("msg");
 if(!pos){pos=true;m.textContent='Hint: the light "?" tiles show where the vowels are.';paint();$("g").focus();return}
 if(hints>=order.length){m.textContent="No more vowels to reveal.";return}
@@ -142,7 +142,7 @@ const l=document.createElement("div");l.className="wl";l.textContent=name+" won 
 const m=$("wb");m.textContent="";m.appendChild(d);$("msg").textContent="";
 const r=rid;setTimeout(()=>{if(over&&rid===r)start()},6000)}
 function remote(word,name){if(over)return;word=String(word||"").trim().toUpperCase();if(!/^[A-Z]+$/.test(word))return;
-if(isWord(word))solve(word,String(name||"").trim().slice(0,30))}
+if(isWord(word))solve(word,String(name||"").trim().slice(0,30));else if(word.length===wd.length&&window.noteAttempt)window.noteAttempt()}
 window.submitGuess=remote;
 window.addEventListener("message",e=>{const d=e.data;if(d&&d.type==="guess")remote(d.word,d.name)});
 document.addEventListener("keydown",e=>{if(!over&&document.activeElement!==$("g")&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&(/^[a-z]$/i.test(e.key)||e.key==="Backspace"))$("g").focus()});
