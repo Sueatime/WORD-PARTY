@@ -298,14 +298,14 @@ function draw(){
   else if(i===ty.length)c+=" c";
   return`<span class="${c}">${t}</span>`}).join("")}</span>`).join("")}
 function showAll(){all=true;draw()}
-function win(nm){if(nm&&window.sendScore)window.sendScore(nm,"Guess the Country",5,true);finish();showAll();popup(nm);confetti()}
+function win(nm){window.scoreWin&&window.scoreWin(nm,"Guess the Country",5);finish();showAll();popup(nm);confetti()}
 const ns=t=>norm(String(t||"")).replace(/ /g,"");
 function ok(t){const v=ns(t);return v&&cur.a.some(x=>ns(x)===v)}
 function guess(){
  if(done||!ty)return;
  if(ok(ty))win("");
- else{msg("Not quite, try again.","var(--r)");ty="";$("g").value="";draw()}}
-function remote(w,name){if(done)return;if(ok(w))win(String(name||"").trim().slice(0,30))}
+ else{window.noteAttempt&&window.noteAttempt();msg("Not quite, try again.","var(--r)");ty="";$("g").value="";draw()}}
+function remote(w,name){if(done)return;if(ok(w))win(String(name||"").trim().slice(0,30));else if(ns(w).length>=3&&window.noteAttempt)window.noteAttempt()}
 window.submitGuess=remote;
 window.addEventListener("message",e=>{const d=e.data;if(d&&d.type==="guess")remote(d.word,d.name)});
 const LIVE=/[?&]live=1/.test(location.search)||location.protocol==="file:";
