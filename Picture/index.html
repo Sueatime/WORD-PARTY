@@ -186,7 +186,7 @@ function start(){reorder();build()}
 const gi=$('g');let typed='',hints=0,hintText='';
 function showTyped(){const t=$('typed');t.textContent=typed||hintText||'Type your answer';t.classList.toggle('ph',!typed);t.classList.toggle('hn',!typed&&!!hintText)}
 function end(m,win){done=true;clearInterval(timer);$('give').disabled=true;$('hb').disabled=true;const w=S/N;[...B.children].forEach((t,i)=>{t.style.transform=`translate(${(i%N)*w}px,${Math.floor(i/N)*w}px)`});const e=$('msg');e.textContent='';if(win&&window.WinnerCard&&WinnerCard.show({game:"Guess the Picture",name:winnerName,word:photos[order[cur]].a,points:5})){schedule(WinnerCard.total()+300);return}if(win){const d=document.createElement('div');d.className='win';d.textContent=m;e.appendChild(d)}else e.textContent=m;schedule()}
-function guess(){if(done||!typed)return;const a=photos[order[cur]].a;if(norm(typed)===norm(a)){end('You won with \u2018'+a+'\u2019',true);confetti()}else{$('msg').textContent='Not quite, try again!'}typed='';gi.value='';showTyped()}
+function guess(){if(done||!typed)return;const a=photos[order[cur]].a;if(norm(typed)===norm(a)){window.scoreWin&&window.scoreWin("","Guess the Picture",5);end('You won with \u2018'+a+'\u2019',true);confetti()}else{window.noteAttempt&&window.noteAttempt();$('msg').textContent='Not quite, try again!'}typed='';gi.value='';showTyped()}
 gi.addEventListener('input',()=>{if(done)return;gi.value=gi.value.replace(/[^a-z0-9 ]/gi,'').toUpperCase().slice(0,24);typed=gi.value;showTyped()});
 gi.addEventListener('keydown',e=>{if(e.key==='Enter')guess()});
 $('typed').addEventListener('click',()=>{if(!done)gi.focus()});B.addEventListener('click',()=>{if(!done)gi.focus()});
@@ -195,9 +195,9 @@ let winnerName='';
 window.submitGuess=function(word,name){
   if(done)return;
   const a=photos[order[cur]].a;
-  if(norm(String(word||''))!==norm(a))return;
+  if(norm(String(word||''))!==norm(a)){if(norm(String(word||'')).length>=3&&window.noteAttempt)window.noteAttempt();return}
   winnerName=String(name||'').trim().slice(0,30);
-  if(winnerName&&window.sendScore)window.sendScore(winnerName,"Guess the Picture",5,true);
+  window.scoreWin&&window.scoreWin(winnerName,"Guess the Picture",5);
   end('You won with \u2018'+a+'\u2019',true);confetti();
   winnerName='';
 };
