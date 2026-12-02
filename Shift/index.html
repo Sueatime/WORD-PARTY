@@ -125,8 +125,8 @@ if(!SET[g]){reject(g,g+" is not a valid word.");return}
 if(!fits(g)){reject(g,g+" does not fit the tiles.");return}
 rows.push(g);cur=[];$("msg").textContent="";
 window.playerName=liveGuesser||"";
-if(g===T){over=true;render();popup();confetti();if(liveGuesser)sendScore(liveGuesser,"Word Shift",5,true);return}
-if(liveGuesser&&!scored[liveGuesser]){scored[liveGuesser]=true;sendScore(liveGuesser,"Word Shift",2)}
+if(g===T){window.scoreWin&&window.scoreWin(liveGuesser,"Word Shift",5);over=true;render();popup();confetti();return}
+window.scoreGuess&&window.scoreGuess(liveGuesser,"Word Shift",false);
 render()}
 function popup(){var nm="";try{nm=(new URLSearchParams(location.search).get("name")||window.playerName||"").trim().slice(0,30)}catch(e){}
 if(window.WinnerCard&&WinnerCard.show({game:"Word Shift",name:nm,word:T,points:5})){clearTimeout(winT);winT=setTimeout(newGame,WinnerCard.total()+300);return}
