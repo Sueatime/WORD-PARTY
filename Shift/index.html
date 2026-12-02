@@ -107,7 +107,7 @@ var g=$("grid");g.innerHTML="";
 rows.forEach(function(w){var f=fb(w),r=document.createElement("div");r.className="row";w.split("").forEach(function(c,i){r.appendChild(tile(f[i],c))});g.appendChild(r)});
 if(!over){var r=document.createElement("div");r.className="row";for(var i=0;i<T.length;i++)r.appendChild(cur[i]?tile("n",cur[i]):tile("e",""));g.appendChild(r)}
 }
-function newGame(){clearTimeout(winT);scored={};
+function newGame(){window.newRound&&window.newRound();clearTimeout(winT);scored={};
 var L=3+Math.floor(Math.random()*5),all=WORDS[L],pool=all.filter(function(x){return seen.indexOf(x)<0}),w;
 if(!pool.length){seen=[];pool=all}
 w=pool[Math.floor(Math.random()*pool.length)];seen.push(w);
