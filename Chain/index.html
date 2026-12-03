@@ -359,118 +359,36 @@
                 up</button></div>
     </main>
     <script src="../live-answer.js"></script>
+    <script src="puzzles.js"></script>
     <script>
-        const P = [
-            { m: 'classic', w: ['CAT', 'TIGER', 'RABBIT', 'TURTLE', 'EAGLE'] },
-            { m: 'classic', w: ['APPLE', 'ELEPHANT', 'TOMATO', 'OCEAN', 'NIGHT', 'TIGER'] },
-            { m: 'classic', w: ['SUN', 'NIGHT', 'TABLE', 'EARTH', 'HORSE'] },
-            { m: 'classic', w: ['BOOK', 'KITCHEN', 'NATURE', 'ELEPHANT', 'TREE'] },
-            { m: 'classic', w: ['WINDOW', 'WINTER', 'RAINBOW', 'WATER', 'RIVER'] },
-            { m: 'classic', w: ['GARDEN', 'NUMBER', 'RABBIT', 'TRAVEL', 'LEMON', 'NIGHT'] },
-            { m: 'classic', w: ['PLANET', 'TEACHER', 'RAINBOW', 'WONDER', 'ROCKET'] },
-            { m: 'classic', w: ['MONKEY', 'YELLOW', 'WALLET', 'TICKET', 'TRAIN'] },
-            { m: 'classic', w: ['SCHOOL', 'LIBRARY', 'YOGURT', 'TUNNEL', 'LADDER'] },
-            { m: 'classic', w: ['FLOWER', 'RABBIT', 'TOMATO', 'ORANGE', 'ENGINE'] },
-            { m: 'classic', w: ['BRIDGE', 'EAGLE', 'ENERGY', 'YOUNG', 'GUITAR'] },
-            { m: 'classic', w: ['CASTLE', 'ELEVEN', 'NAPKIN', 'NOODLE', 'EXPERT'] },
-            { m: 'classic', w: ['MOUNTAIN', 'NEPHEW', 'WEATHER', 'RIVER', 'RABBIT'] },
-            { m: 'classic', w: ['OCEAN', 'NATURE', 'EVENING', 'GARAGE', 'EXAMPLE'] },
-            { m: 'classic', w: ['PENCIL', 'LANTERN', 'NECKLACE', 'ENGINE', 'EARTH'] },
-            { m: 'classic', w: ['JUNGLE', 'EXPERT', 'TRAVEL', 'LADDER', 'ROCKET'] },
-            { m: 'classic', w: ['DRAGON', 'NIGHT', 'TEACHER', 'ROBOT', 'TUNNEL'] },
-            { m: 'classic', w: ['SUMMER', 'ROCKET', 'TRAIN', 'NEPHEW', 'WALLET'] },
-            { m: 'classic', w: ['BUTTER', 'RIBBON', 'NURSERY', 'YOGURT', 'TOMATO'] },
-            { m: 'classic', w: ['PUZZLE', 'EXERCISE', 'EMPEROR', 'RESCUE', 'EAGLE'] },
-            { m: 'category', c: 'Animals', w: ['LION', 'NEWT', 'TIGER', 'RABBIT', 'TOAD'] },
-            { m: 'category', c: 'Countries', w: ['SPAIN', 'NEPAL', 'LAOS', 'SWEDEN', 'NORWAY'] },
-            { m: 'category', c: 'Countries', w: ['CHILE', 'EGYPT', 'TURKEY', 'YEMEN', 'NIGER', 'RUSSIA'] },
-            { m: 'category', c: 'Animals', w: ['ZEBRA', 'ALPACA', 'ANTELOPE', 'ELEPHANT', 'TURTLE'] },
-            { m: 'category', c: 'Animals', w: ['OTTER', 'RACCOON', 'NEWT', 'TOAD', 'DOLPHIN', 'NARWHAL'] },
-            { m: 'category', c: 'Countries', w: ['IRAN', 'NORWAY', 'YEMEN', 'NIGERIA', 'ANGOLA'] },
-            { m: 'category', c: 'Cities', w: ['LONDON', 'NAIROBI', 'ISTANBUL', 'LIMA', 'ATHENS', 'SEOUL'] },
-            { m: 'category', c: 'Cities', w: ['TOKYO', 'OSLO', 'OTTAWA', 'ACCRA', 'ABUJA'] },
-            { m: 'category', c: 'Body parts', w: ['KNEE', 'EYE', 'ELBOW', 'WRIST', 'TOE'], alt: { 3: ['WAIST'] } },
-            { m: 'category', c: 'Body parts', w: ['SHIN', 'NOSE', 'EAR', 'RIB', 'BACK', 'KNEE'], alt: { 1: ['NAPE'], 4: ['BEAK'] } },
-            { m: 'category', c: 'Colors', w: ['BLACK', 'KHAKI', 'INDIGO', 'ORANGE', 'EMERALD'] },
-            { m: 'category', c: 'Food', w: ['BREAD', 'DUMPLING', 'GARLIC', 'CHEESE', 'EGG'] },
-            { m: 'category', c: 'Vegetables', w: ['LEEK', 'KALE', 'EGGPLANT', 'TURNIP', 'PEPPER', 'RADISH'] },
-            { m: 'category', c: 'Sports', w: ['TENNIS', 'SOCCER', 'ROWING', 'GOLF', 'FENCING'], alt: { 2: ['RACING'] } },
-            { m: 'category', c: 'Jobs', w: ['SURGEON', 'NURSE', 'EDITOR', 'REPORTER', 'RANGER'] },
-            { m: 'category', c: 'Clothes', w: ['DRESS', 'SKIRT', 'TROUSERS', 'SWEATER', 'ROBE'], alt: { 1: ['SHIRT'] } },
-            { m: 'category', c: 'Countries', w: ['IRELAND', 'DENMARK', 'KENYA', 'AUSTRALIA', 'ANGOLA'], alt: { 3: ['ARGENTINA'] } },
-            { m: 'category', c: 'Countries', w: ['ICELAND', 'DENMARK', 'KUWAIT', 'TURKEY', 'YEMEN'] },
-            { m: 'category', c: 'Countries', w: ['MEXICO', 'OMAN', 'NEPAL', 'LEBANON', 'NORWAY'] },
-            { m: 'category', c: 'Food', w: ['PIZZA', 'AVOCADO', 'OMELETTE', 'EGGPLANT', 'TOAST'] },
-            { m: 'category', c: 'Food', w: ['NOODLES', 'SANDWICH', 'HAMBURGER', 'RICE', 'EGG'] },
-            { m: 'category', c: 'Sports', w: ['HOCKEY', 'YOGA', 'ARCHERY', 'YACHTING', 'GOLF'] },
-            { m: 'compound', w: ['FIRE', 'WORK', 'BOOK', 'MARK', 'DOWN'] },
-            { m: 'compound', w: ['RAIN', 'BOW', 'TIE', 'BREAK', 'FAST'] },
-            { m: 'compound', w: ['SUN', 'LIGHT', 'HOUSE', 'BOAT', 'YARD', 'STICK'] },
-            { m: 'compound', w: ['CUP', 'CAKE', 'WALK', 'WAY', 'SIDE'], alt: { 3: ['OUT'] } },
-            { m: 'compound', w: ['SEA', 'HORSE', 'SHOE', 'LACE', 'WORK'] },
-            { m: 'compound', w: ['WATER', 'FALL', 'OUT', 'SIDE', 'WALK'] },
-            { m: 'compound', w: ['HAND', 'BAG', 'PIPE', 'LINE', 'MAN', 'HOLE'] },
-            { m: 'compound', w: ['FOOT', 'BALL', 'PARK', 'WAY', 'SIDE'] },
-            { m: 'compound', w: ['BLUE', 'BIRD', 'HOUSE', 'WORK', 'SHOP'] },
-            { m: 'compound', w: ['AIR', 'MAIL', 'BOX', 'CAR', 'PORT'] },
-            { m: 'compound', w: ['DOOR', 'BELL', 'BOY', 'HOOD', 'WINK'] },
-            { m: 'compound', w: ['EYE', 'BROW', 'BEAT', 'BOX', 'CAR'] },
-            { m: 'compound', w: ['SNOW', 'FALL', 'OUT', 'LAW', 'SUIT'] },
-            { m: 'compound', w: ['ROCK', 'STAR', 'FISH', 'BONE', 'YARD'] },
-            { m: 'compound', w: ['BUTTER', 'FLY', 'WHEEL', 'CHAIR', 'MAN'] },
-            { m: 'compound', w: ['PAN', 'HANDLE', 'BAR', 'BELL', 'BOY'] },
-            { m: 'compound', w: ['PIGGY', 'BACK', 'BONE', 'YARD', 'STICK'] },
-            { m: 'compound', w: ['BED', 'TIME', 'TABLE', 'TOP', 'SOIL'] },
-            { m: 'compound', w: ['DAY', 'DREAM', 'LAND', 'MARK', 'DOWN'] },
-            { m: 'compound', w: ['SUPER', 'STAR', 'DUST', 'PAN', 'CAKE'] },
-            { m: 'classic', w: ['BEACH', 'HAMMER', 'RED', 'DRAGON', 'NOSE'] },
-            { m: 'classic', w: ['GAME', 'EARTH', 'HOSTEL', 'LEMON', 'NECKLACE'] },
-            { m: 'category', c: 'Animals', w: ['TIGER', 'RHINO', 'OCTOPUS', 'SNAKE', 'EEL'] },
-            { m: 'category', c: 'Food', w: ['EGG', 'GRAPEFRUIT', 'TACO', 'ORANGE', 'EEL', 'LEMON'] },
-            { m: 'compound', w: ['STREET', 'FOOD', 'COURT', 'YARD', 'SALE'] },
-            { m: 'compound', w: ['RENTAL', 'CAR', 'PARK', 'BENCH', 'MARK', 'DOWN'] },
-            { m: 'compound', w: ['BABY', 'FACE', 'BOOK', 'FAIR', 'TRADE', 'MARK'] },
-            { m: 'compound', w: ['PALM', 'TREE', 'HOUSE', 'FIRE', 'ALARM', 'CLOCK'] },
-            { m: 'compound', w: ['TURN', 'TABLE', 'SPOON', 'FEED', 'BACK', 'BONE'] },
-            { m: 'compound', w: ['NEWBORN', 'BABY', 'BOTTLE', 'NECK', 'TIE', 'BREAK'] },
-            { m: 'compound', w: ['NIGHT', 'LIFE', 'TIME', 'WASTE', 'WATER', 'MELON'] },
-            { m: 'compound', w: ['NEXT', 'DOOR', 'HANDLE', 'BAR', 'CODE'] },
-            { m: 'compound', w: ['ANNUAL', 'LEAVE', 'ALONE', 'TIME', 'BOMB', 'SQUAD'] },
-            { m: 'compound', w: ['PINE', 'APPLE', 'TREE', 'FARM', 'LAND', 'LORD'] },
-            { m: 'compound', w: ['HARD', 'COPY', 'CAT', 'HAIR', 'GEL'] },
-            { m: 'compound', w: ['COVER', 'STORY', 'BOOK', 'FAIR', 'PLAY'] },
-            { m: 'compound', w: ['FAST', 'FOOD', 'TRUCK', 'DRIVER', 'LICENSE'] },
-            { m: 'compound', w: ['MINERAL', 'WATER', 'FALL', 'SEASON', 'FINALE'] },
-            { m: 'compound', w: ['MAIN', 'STREET', 'LIGHT', 'HOUSE', 'KEEPING'] },
-            { m: 'compound', w: ['BLACK', 'COFFEE', 'CUP', 'CAKE', 'BOX'] }];
         const HUES = [0, 20, 35, 45, 95, 125, 150, 205, 225, 245, 260, 280, 300, 320, 340];
         const $ = i => document.getElementById(i);
         let used = [], wins = [], last = null, hue = -1, cur, kn, typ, shown, hinted, solved, ins = [], over = false;
         function pick() {
-            let c = P.map((_, i) => i).filter(i => !used.includes(i));
-            if (!c.length) { used = []; c = P.map((_, i) => i) }
-            let d = c.filter(i => P[i].m !== last); if (!d.length) d = c;
+            let c = chainPuzzles.map((_, i) => i).filter(i => !used.includes(i));
+            if (!c.length) { used = []; c = chainPuzzles.map((_, i) => i) }
+            let d = c.filter(i => chainPuzzles[i].mode !== last); if (!d.length) d = c;
             const i = d[Math.random() * d.length | 0]; used.push(i); return i
         }
-        const free = k => cur.w[k].length - Object.keys(kn[k]).length;
-        function layout(k, t) { let j = 0, s = ''; for (let i = 0; i < cur.w[k].length; i++)s += kn[k][i] !== undefined ? kn[k][i] : (j < t.length ? t[j++] : '_'); return s }
+        const free = k => cur.words[k].length - Object.keys(kn[k]).length;
+        function layout(k, t) { let j = 0, s = ''; for (let i = 0; i < cur.words[k].length; i++)s += kn[k][i] !== undefined ? kn[k][i] : (j < t.length ? t[j++] : '_'); return s }
         function paint(k) { ins[k].nextElementSibling.textContent = shown[k] || layout(k, typ[k]) }
         function start() {
             window.newRound && window.newRound();
-            const p = P[pick()]; cur = p; last = p.m; over = false; window.reportAnswer && window.reportAnswer(p.w.join(' - '));
+            const p = chainPuzzles[pick()]; cur = p; last = p.mode; over = false; window.reportAnswer && window.reportAnswer(p.words.join(' - '));
             let h; do { h = HUES[Math.random() * HUES.length | 0] } while (h === hue); hue = h;
             document.documentElement.style.setProperty('--a', h);
-            solved = p.w.map((_, k) => k == 0 || k == p.w.length - 1);
-            kn = p.w.map((w, k) => { const o = {}; if (p.m === 'classic' && !solved[k]) o[w.length >> 1] = w[w.length >> 1]; return o });
-            typ = p.w.map(() => ''); wins = []; shown = p.w.map(() => ''); hinted = p.w.map(() => 0);
+            solved = p.words.map((_, k) => k == 0 || k == p.words.length - 1);
+            kn = p.words.map((w, k) => { const o = {}; if (p.mode === 'classic' && !solved[k]) o[w.length >> 1] = w[w.length >> 1]; return o });
+            typ = p.words.map(() => ''); wins = []; shown = p.words.map(() => ''); hinted = p.words.map(() => 0);
             const t = {
                 classic: ['Classic', 'Start each word with the last letter of the word before it. One letter in each blank is filled in.'],
-                category: ['Category: ' + p.c, 'Every word is in this category, and each starts with the last letter of the word before it.'],
+                category: ['Category: ' + p.category, 'Every word is in this category, and each starts with the last letter of the word before it.'],
                 compound: ['Compound', 'Each word joins the one before it to make a compound word, like sun + flower.']
-            }[p.m];
+            }[p.mode];
             $('bt').textContent = t[0]; $('br').textContent = t[1];
             let s = ''; ins = [];
-            p.w.forEach((w, k) => {
+            p.words.forEach((w, k) => {
                 if (k > 0) s += '<div class="link"></div>';
                 if (solved[k]) s += '<div class="node">' + w + '</div>';
                 else s += '<div class="cell"><input data-k="' + k + '" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Word ' + (k + 1) + ', ' + w.length + ' letters"><div class="mask"></div></div>'
@@ -489,7 +407,7 @@
         function check(k, who) {
             const el = ins[k]; if (typ[k].length !== free(k)) return;
             const f = layout(k, typ[k]);
-            if (f === cur.w[k] || ((cur.alt || {})[k] || []).includes(f)) {
+            if (f === cur.words[k] || ((cur.alternatives || {})[k] || []).includes(f)) {
                 solved[k] = true; shown[k] = f; if (who && window.sendScore) window.sendScore(who, "Word Chain", 3, solved.every(Boolean)); wins.push([nameOf(who), f]); el.classList.add('good'); el.readOnly = true; paint(k);
                 if (solved.every(Boolean)) { end(); popup(); confetti() } else focusNext()
             }
@@ -500,13 +418,13 @@
             if (over) return;
             const c = []; solved.forEach((s, k) => { if (!s && !hinted[k]) c.push(k) });
             if (!c.length) { $('msg').textContent = 'All remaining answers already have a hint.'; return }
-            const k = c[Math.random() * c.length | 0], w = cur.w[k]; hinted[k] = 1; kn[k][0] = w[0]; kn[k][w.length - 1] = w[w.length - 1];
+            const k = c[Math.random() * c.length | 0], w = cur.words[k]; hinted[k] = 1; kn[k][0] = w[0]; kn[k][w.length - 1] = w[w.length - 1];
             typ[k] = typ[k].slice(0, free(k)); ins[k].value = typ[k]; ins[k].classList.remove('wrong'); paint(k); ins[k].focus();
             $('msg').textContent = 'Hint: one answer now shows its first and last letter.'; check(k)
         };
         $('give').onclick = () => {
             if (over) return; end();
-            for (let k = 0; k < solved.length; k++)if (!solved[k]) { shown[k] = cur.w[k]; ins[k].readOnly = true; ins[k].className = 'rev'; paint(k) }
+            for (let k = 0; k < solved.length; k++)if (!solved[k]) { shown[k] = cur.words[k]; ins[k].readOnly = true; ins[k].className = 'rev'; paint(k) }
             $('msg').textContent = 'You gave up. Here are the answers.'
         };
         $('new').onclick = start;
@@ -523,7 +441,7 @@
             if (over) return; word = String(word || '').trim().toUpperCase(); if (!/^[A-Z]+$/.test(word)) return;
             for (let k = 0; k < solved.length; k++) {
                 if (solved[k] || !ins[k]) continue;
-                if (word === cur.w[k] || (((cur.alt || {})[k]) || []).includes(word)) { typ[k] = word.split('').filter((_, i) => kn[k][i] === undefined).join(''); ins[k].value = typ[k]; check(k, String(name || '').trim().slice(0, 30)); return }
+                if (word === cur.words[k] || (((cur.alternatives || {})[k]) || []).includes(word)) { typ[k] = word.split('').filter((_, i) => kn[k][i] === undefined).join(''); ins[k].value = typ[k]; check(k, String(name || '').trim().slice(0, 30)); return }
             }
         }
         window.submitGuess = remote;
