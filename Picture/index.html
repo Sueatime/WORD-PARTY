@@ -233,6 +233,12 @@ Put your photos in a folder called "photos" next to this file, then list them he
 Example: ['banana','photos/banana.jpg'],['eiffel tower','photos/eiffel-tower.jpg']
 Set USE_DRAWINGS to false to play with only your real photos. */
 const REAL=[
+['classroom','photos/classroom.png'],
+['couch','photos/couch.jpg'],
+['hamburger','photos/hamburger.png'],
+['hibiscus','photos/hibiscus.png'],
+['lantern','photos/lantern.jpg'],
+['stadium','photos/stadium.png'],
 ];
 const USE_DRAWINGS=true;
 function loadReal(){return Promise.all(REAL.map(([a,src])=>new Promise(res=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=480;const m=Math.min(im.width,im.height);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,480,480);g.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,480,480);res({a,s:c.toDataURL('image/jpeg',.85)})}catch(e){res(null)}};im.onerror=()=>res(null);im.src=src})))}
