@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Match the Word</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Rubik+Doodle+Shadow&display=swap" rel="stylesheet">
+<style>
+:root{--h:260;--bg:hsl(var(--h) 30% 9%);--panel:hsl(var(--h) 26% 15%);--ink:hsl(var(--h) 60% 95%);--muted:hsl(var(--h) 20% 68%);--pur:hsl(var(--h) 70% 68%);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Outfit",system-ui,sans-serif;font-size:18px;display:flex;justify-content:center}
+main{width:100%;max-width:480px;padding:24px 16px 40px;text-align:center}
+h1{margin:0 0 8px;font-family:"Rubik Doodle Shadow","Outfit",system-ui,sans-serif;font-weight:400;font-size:clamp(30px,9.5vw,44px);letter-spacing:1px;line-height:1.1}
+.sub{margin:0 0 12px;color:var(--muted);font-size:18px}
+button{font:inherit;font-weight:600;cursor:pointer}
+#msg{min-height:26px;font-weight:600;margin:6px 0 10px}
+.box{max-width:448px;margin:0 auto 12px}
+#board{background:var(--panel);border-radius:14px;padding:14px 12px 18px}
+#tm{font-size:clamp(30px,9vw,38px);font-weight:700;line-height:1;margin-bottom:14px;color:var(--pur)}
+#tm.low{color:hsl(0 85% 68%)}
+#tiles{display:flex;justify-content:center;gap:8px}
+.tile{width:clamp(38px,11.5vw,54px);aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:clamp(24px,7.5vw,34px);font-weight:700;border:3px solid var(--muted);color:var(--muted);text-transform:uppercase}
+.tile.on{background:hsl(142 85% 44%);border-color:hsl(142 85% 44%);color:hsl(145 60% 8%)}
+h2{margin:0 0 8px;font-size:16px;font-weight:600;color:var(--muted);text-align:left}
+.bar{position:relative;height:44px;border-radius:10px;background:var(--panel);overflow:hidden;margin-bottom:7px;text-align:left}
+.fill{position:absolute;inset:0 auto 0 0;transition:width .4s}
+.bar .in{position:relative;display:flex;align-items:center;gap:10px;height:100%;padding:0 12px;font-weight:600}
+.bar .w{text-transform:uppercase;letter-spacing:1px;font-size:19px}
+.bar .n{margin-left:auto;font-size:15px;font-weight:400;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .p{background:rgba(0,0,0,.4);border-radius:8px;padding:2px 8px;font-size:16px}
+.empty{color:var(--muted);padding:6px 0 10px;font-size:18px}
+#typed{max-width:448px;min-height:56px;margin:0 auto 14px;padding:6px 12px;border:3px solid var(--pur);border-radius:10px;background:var(--panel);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;letter-spacing:2px;text-transform:uppercase;word-break:break-word;cursor:text}
+#typed.ph{color:var(--muted);font-size:18px;font-weight:400;letter-spacing:0;text-transform:none}
+.hid{position:absolute;width:1px;height:1px;padding:0;margin:0;border:0;opacity:0;pointer-events:none}
+.acts{display:flex;gap:10px;justify-content:center}
+.acts button{padding:10px 18px;border-radius:8px;background:transparent;color:var(--ink);border:2px solid var(--muted)}
+.acts button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.win{background:var(--pur);color:#fff;border-radius:10px;padding:12px;font-size:22px;font-weight:800;max-width:420px;margin:0 auto;animation:pop .5s ease-out;word-break:break-word}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.win{animation:none}}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+@media (min-width:800px){
+body{font-size:26px}
+main{max-width:820px;padding-top:32px}
+h1{font-size:66px;margin-bottom:12px}
+.sub{font-size:25px}
+.win{font-size:30px;max-width:620px}
+#msg{min-height:40px}
+.box,#typed{max-width:620px}
+#tm{font-size:50px}
+.tile{width:68px;font-size:42px}
+h2{font-size:21px}
+.bar{height:56px}.bar .w{font-size:25px}.bar .n{font-size:20px}.bar .p{font-size:21px}
+#typed{font-size:36px;min-height:70px}
+#typed.ph{font-size:25px}
+.acts button{padding:14px 30px}
+}
+</style></head><body><main>
+<h1>Match the Word</h1>
+<p class="sub" id="sub"></p>
+<div id="msg" role="status"></div>
+<div class="box" id="board"><div id="tm">60s</div><div id="tiles"></div></div>
+<div class="box"><h2>Best guesses</h2><div id="best"></div></div>
+<div id="typed" class="ph">Type your answer</div>
+<input id="g" class="hid" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-label="Type your answer">
+<div class="acts"><button id="nb">New game</button><button id="give">Give up</button></div>
+</main>
+<script src="../live-answer.js"></script>
+<script>
+const GAME="Match the Word";
+/* Backup answers, used only if the shared answers file cannot be loaded. */
+const FALLBACK=("lamp bird cake door fish gold hand jump kite lion moon nest pink rain sand tree wolf wind boat star "+
+"balloon blanket bottle chicken diamond dolphin eleven freedom garden giraffe helmet kitchen lantern monster mirror penguin pumpkin rainbow shadow thunder tomato volcano whisper "+
+"plank price poise prawn proud pulled player planet pocket purple puzzle gravel guitar gentle glossy "+
+"apple bread brave brick brush cabin candy chair chase cloud coach crane dance dream drink eagle earth field flame "+
+"fruit ghost grape green heart horse house juice knife lemon light lunch magic maple money mouse music night ocean "+
+"olive paint paper pearl piano plant pilot queen river robot round salad shade sheep shirt smile snake space spoon "+
+"storm sugar table tiger toast tower train water whale wheel world yacht young zebra bridge button candle castle "+
+"circle cookie dragon engine flower forest friend hammer island jungle kitten ladder letter market monkey orange "+
+"pepper pillow rabbit rocket school silver simple spring summer sunset ticket turtle window winter wizard yellow").split(" ");
+/* Shared dictionary files in the WORD-PARTY repo (one level above this folder). Only 4 to 7 letter words are used. */
+const GUESS_FILE="../guesses.txt",ANSWER_FILE="../answers.txt";
+let WORDS=FALLBACK,VALID=null;
+const load=u=>fetch(u).then(r=>r.ok?r.text():"").catch(()=>"");
+const parse=t=>t.split(/\r?\n/).map(w=>w.trim().toLowerCase()).filter(w=>/^[a-z]{4,7}$/.test(w));
+const ROUND=60,STEP=15,$=id=>document.getElementById(id);
+let word,len,shown,left,best,seen,done,tm,auto,nt,winnerName='',typed='';
+const gi=$('g');
+function norm(s){return String(s||'').toLowerCase().replace(/[^a-z]/g,'')}
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=document.createElement("canvas");c.id="confetti";c.width=innerWidth;c.height=innerHeight;document.body.append(c);
+  const x=c.getContext("2d"),cols=[0,45,150,200,260,320].map(h=>`hsl(${h} 85% 55%)`);
+  const ps=Array.from({length:150},()=>({x:innerWidth/2+(Math.random()-.5)*160,y:innerHeight*.35,vx:(Math.random()-.5)*15,vy:-Math.random()*13-4,s:6+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.floor(Math.random()*cols.length)]}));
+  let t=0;
+  (function f(){
+    x.clearRect(0,0,c.width,c.height);t++;
+    ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});
+    if(t<160)requestAnimationFrame(f);else c.remove();
+  })();
+}
+function schedule(ms){clearTimeout(auto);auto=setTimeout(build,ms||8000)}
+function build(){
+  window.newRound&&window.newRound();
+  clearTimeout(auto);clearInterval(tm);
+  word=WORDS[Math.floor(Math.random()*WORDS.length)];len=word.length;
+  shown=new Set([Math.floor(Math.random()*len)]);
+  left=ROUND;best=[];seen={};done=false;typed='';gi.value='';
+  $('msg').textContent='';$('give').disabled=false;showTyped();draw();
+  window.reportAnswer&&window.reportAnswer(word);
+  tm=setInterval(tick,1000);
+}
+function tick(){
+  left--;
+  if(left<=0){end('Time is up. It was '+word+'.');return}
+  if((ROUND-left)%STEP===0){const h=[...Array(len).keys()].filter(i=>!shown.has(i));if(h.length>1)shown.add(h[Math.floor(Math.random()*h.length)])}
+  draw();
+}
+function draw(){
+  $('sub').textContent='Guess the '+len+'-letter word. A new letter shows every '+STEP+' seconds.';
+  const t=$('tm');t.textContent=Math.max(left,0)+'s';t.classList.toggle('low',left<=10&&!done);
+  $('tiles').innerHTML=[...word].map((c,i)=>{const on=done||shown.has(i);return '<div class="tile'+(on?' on':'')+'">'+(on?c:'?')+'</div>'}).join('');
+  const b=$('best');b.textContent='';
+  if(!best.length){const e=document.createElement('div');e.className='empty';e.textContent='The closest guesses show up here.';b.appendChild(e)}
+  best.forEach(g=>{
+    const r=document.createElement('div');r.className='bar';
+    const f=document.createElement('div');f.className='fill';f.style.width=g.p+'%';f.style.background='hsl('+(g.p*1.2)+' 65% 34%)';
+    const n=document.createElement('div');n.className='in';
+    const w=document.createElement('span');w.className='w';w.textContent=g.w;
+    const u=document.createElement('span');u.className='n';u.textContent=g.u;
+    const p=document.createElement('span');p.className='p';p.textContent=g.p+'%';
+    n.append(w,u,p);r.append(f,n);b.appendChild(r);
+  });
+}
+/* percent: right letter in the right place = 1, right letter in the wrong place = 0.5 */
+function pct(g){let s=0;const r={};for(let i=0;i<len;i++){if(g[i]===word[i])s++;else r[word[i]]=(r[word[i]]||0)+1}
+  for(let i=0;i<len;i++){if(g[i]!==word[i]&&r[g[i]]>0){s+=.5;r[g[i]]--}}return Math.round(s/len*100)}
+function note(t){const m=$('msg');m.textContent=t;clearTimeout(nt);nt=setTimeout(()=>{if(m.textContent===t)m.textContent=''},3000)}
+function end(m,win){
+  done=true;clearInterval(tm);$('give').disabled=true;draw();
+  const e=$('msg');e.textContent='';
+  if(win&&window.WinnerCard&&WinnerCard.show({game:GAME,name:winnerName,word:word,points:5})){schedule(WinnerCard.total()+300);return}
+  if(win){const d=document.createElement('div');d.className='win';d.textContent=m;e.appendChild(d)}else e.textContent=m;
+  schedule();
+}
+function win(name){
+  winnerName=String(name||'').trim().slice(0,30);
+  window.scoreWin&&window.scoreWin(winnerName,GAME,5);
+  end('You won with \u2018'+word+'\u2019',true);confetti();winnerName='';
+}
+/* live viewer comments arrive here: submitGuess(word, name) */
+window.submitGuess=function(text,name){
+  if(done)return;
+  const g=norm(text);
+  if(g===word){win(name);return}
+  if(g.length>=3&&window.noteAttempt)window.noteAttempt();
+  if(g.length!==len)return;
+  if(VALID&&!VALID.has(g))return;
+  if(seen[g]){note(g.toUpperCase()+' was guessed before');return}
+  seen[g]=1;
+  best.push({w:g,p:pct(g),u:String(name||'').slice(0,30)});
+  best.sort((a,b)=>b.p-a.p);best=best.slice(0,5);draw();
+};
+function showTyped(){const t=$('typed');t.textContent=typed||'Type your answer';t.classList.toggle('ph',!typed)}
+function guess(){
+  if(done||!typed)return;
+  const g=norm(typed);
+  if(g.length!==len)note('Use '+len+' letters');else if(VALID&&g!==word&&!VALID.has(g))note('Not in the word list');else window.submitGuess(g,'');
+  typed='';gi.value='';showTyped();
+}
+gi.addEventListener('input',()=>{if(done)return;gi.value=gi.value.replace(/[^a-z ]/gi,'').toUpperCase().slice(0,24);typed=gi.value;showTyped()});
+gi.addEventListener('keydown',e=>{if(e.key==='Enter')guess()});
+$('typed').addEventListener('click',()=>{if(!done)gi.focus()});
+$('board').addEventListener('click',()=>{if(!done)gi.focus()});
+document.addEventListener('keydown',e=>{if(!done&&document.activeElement!==gi&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.key.length===1||e.key==='Enter'||e.key==='Backspace'))gi.focus()});
+$('nb').onclick=build;
+$('give').onclick=()=>{if(!done)end('You gave up. It was '+word+'.')};
+Promise.all([load(GUESS_FILE),load(ANSWER_FILE)]).then(([g,a])=>{const gl=parse(g),al=parse(a);if(gl.length)VALID=new Set(gl);if(al.length)WORDS=al;build()});
+</script>
+<script src="../back-to-menu.js"></script>
+<script src="../live-comments.js"></script>
+</body></html>
