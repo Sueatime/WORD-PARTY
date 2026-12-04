@@ -101,7 +101,7 @@ function start(){window.newRound&&window.newRound();
  level();msg("Start with the 3-letter word, then climb to 4 and 5 letters.");draw()}
 function level(){cur="";gi.value="";gi.maxLength=P.w[lvl].length;gi.disabled=false;gi.focus({preventScroll:true});
  window.reportAnswer&&window.reportAnswer(P.w[lvl]);ab()}
-function tile(i,p,ch,cls){const lk=i>0&&P.links[i-1].b===p;return '<div class="t '+(cls||'')+(lk?' lk':'')+'">'+(ch||'')+'</div>'}
+function tile(i,p,ch,cls){const lk=i>0&&!done[i]&&P.links[i-1].b===p;return '<div class="t '+(cls||'')+(lk?' lk':'')+'">'+(ch||'')+'</div>'}
 function draw(){let h='';
  const row=c=>'<div class="row">'+c+'</div>';
  [2,1,0].forEach(i=>{const w=P.w[i],n=w.length;
@@ -125,10 +125,8 @@ function chk(g){
  for(const c in pres){if(!g.includes(c))return 'use the yellow letter '+c.toUpperCase()+'.';for(let p=0;p<g.length;p++)if(g[p]===c&&pres[c].has(p))return c.toUpperCase()+' can\u2019t go in the same spot again.'}
  for(const c of g)if(ab.has(c))return c.toUpperCase()+' is already gray.';
  if(lvl>0){
-  const prev=P.w[lvl-1],used=[...new Set([...g].filter(c=>prev.includes(c)))];
-  if(used.length>1)return 'only one letter from '+prev.toUpperCase()+' can be used.';
-  let known=null;hist[lvl].forEach(h=>[...h.g].forEach((c,i)=>{if(prev.includes(c)&&h.fb[i]!=='x')known=c}));
-  if(known&&used.length&&used[0]!==known)return 'only '+known.toUpperCase()+' from '+prev.toUpperCase()+' can be used.';
+  const prev=P.w[lvl-1],b=P.links[lvl-1].b;
+  for(let p=0;p<g.length;p++)if(p!==b&&prev.includes(g[p]))return 'a letter from '+prev.toUpperCase()+' can only go in the glow tile.';
  }
  return '';
 }
