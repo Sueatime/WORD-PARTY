@@ -120,7 +120,7 @@ function onIn(e){
   if(v&&(wrongAt[i].has(v)||isV(v)!==isV(secret[i])||!symOk(i,v))){
     el.value="";typed[i]="";
     el.classList.remove("no");void el.offsetWidth;el.classList.add("no");
-    flash("Word does not fit the tiles.");return;
+    flash(`${Array.from({length:n},(_,k)=>k===i?v:(locked[k]||typed[k]||"_")).join("")} does not fit the tiles.`);return;
   }
   el.value=v;typed[i]=v;
   if(v){const nx=opens().find(x=>+x.dataset.i>i&&!x.value)||opens().find(x=>!x.value);if(nx)nx.focus()}
@@ -147,7 +147,7 @@ async function trySubmit(){
   if(res==="ok"){typed=Array(n).fill("");draw();const f=opens()[0];if(f)f.focus()}
   else{
     opens().forEach(x=>{x.classList.remove("no");void x.offsetWidth;x.classList.add("no")});
-    flash(res==="invalid"?"Not a valid word.":"Word does not fit the tiles.");
+    flash(res==="invalid"?`${w} is not a valid word.`:`${w} does not fit the tiles.`);
     const l=opens().pop();if(l)l.focus();
   }
 }
@@ -194,10 +194,10 @@ async function guess(word,name,local){
   if(over)return"over";
   const w=String(word||"").trim().toUpperCase();
   if(!new RegExp(`^[A-Z]{${n}}$`).test(w))return"bad";
-  if(!fits(w))return"nofit";
+  if(!fits(w)){if(!local)flash(`${w} does not fit the tiles.`);return"nofit"}
   const r=round;
-  if(!(await validWord(w)))return"invalid";
-  if(over||r!==round||!fits(w))return"nofit";
+  if(!(await validWord(w))){if(!local)flash(`${w} is not a valid word.`);return"invalid"}
+  if(over||r!==round||!fits(w)){if(!local)flash(`${w} does not fit the tiles.`);return"nofit"}
   tries++;
   window.scoreGuess&&window.scoreGuess(String(name||"").trim().slice(0,30),"Word Compare",w===secret);
   const who=nameOf(String(name||"").trim().slice(0,30));
@@ -207,7 +207,7 @@ async function guess(word,name,local){
     if(ok)locked[i]=w[i];else wrongAt[i].add(w[i]);
     row+=tile(w[i],ok?"right":"wrong");
   }
-  $("hist").insertAdjacentHTML("afterbegin",`<div class="row hist"><div class="tiles">${row}</div>${local?"":`<span class="who">${esc(who)}</span>`}</div>`);
+  $("hist").insertAdjacentHTML("afterbegin",`<div class="row hist"><div class="tiles">${row}</div></div>`);
   if(w===secret){over=true;$("giveup").disabled=true;draw();popup(who,w);confetti()}
   else draw();
   return"ok";
