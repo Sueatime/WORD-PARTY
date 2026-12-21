@@ -214,8 +214,10 @@ function check(){
   if(k>=0){
     const tg=rows.find(x=>!x.solved&&x.len===w.length)||r;
     if(tg!==r)r.letters=Array(r.len).fill("");
-    if(winner&&window.sendScore)window.sendScore(winner,"Word Overlap",5,true);found[k]=true;tg.solved=true;tg.word=w;tg.letters=w.split("");
-    if(found.every(Boolean)){over=true;won=true;render();popup();confetti();return}
+    found[k]=true;tg.solved=true;tg.word=w;tg.letters=w.split("");
+    const finished=found.every(Boolean);
+    if(winner&&window.sendScore)window.sendScore(winner,"Word Overlap",5,finished);
+    if(finished){over=true;won=true;render();popup();confetti();return}
     active=pickActive();
     const n=found.filter(Boolean).length;
     msg(n+" down, "+(ans.length-n)+" to go.");render();

@@ -72,6 +72,7 @@ main{max-width:760px;padding-top:32px}
 <div id="pod" class="pod"></div>
 <div id="list"></div>
 </main>
+<script src="spot-difference-scores.js"></script>
 <script>
 var URL_="https://igezympgwgxgqaqnuhqo.supabase.co";
 var KEY="sb_publishable_Vf0-TBuyjmtifEFAzF7row_HuK9PAnS";
@@ -93,7 +94,9 @@ function api(path){return fetch(URL_+"/rest/v1/"+path,{headers:{apikey:KEY}}).th
 function valEl(kind,v){
   return kind==="wins"?el("div","pv wn",TROPHY+" "+v):el("div","pv pt",String(v));
 }
+var showId=0;
 function show(){
+  var id=++showId;
   var kind=document.getElementById("kind").value,pod=document.getElementById("pod"),list=document.getElementById("list");
   var cfg={
     points:{view:"leaderboard",col:"total",q:"&order=total.desc&limit=10&select=viewer_name,total",title:"Top 10 points"},
@@ -103,7 +106,17 @@ function show(){
   document.getElementById("sub").textContent=cfg.title+" · "+label(selMonth);
   pod.innerHTML="";list.innerHTML="";list.className=kind==="games"?"gridlist":"";document.querySelector("main").style.maxWidth=kind==="games"?"900px":"";
   list.appendChild(el("div","empty","Loading..."));
-  api(cfg.view+"?month=eq."+selMonth+cfg.q).then(function(rows){
+  var scores=api(cfg.view+"?month=eq."+selMonth+cfg.q);
+  if(kind==="games"){
+    scores=Promise.all([scores,window.loadSpotDifferenceScores(URL_,KEY,selMonth)]).then(function(results){
+      if(!Array.isArray(results[0]))return results[0];
+      var rows=results[0].filter(function(r){return r.game!=="Spot the Odd"&&r.game!=="Spot the Difference"});
+      if(results[1].length)rows.push(results[1][0]);
+      return rows.sort(function(a,b){return a.game<b.game?-1:a.game>b.game?1:0});
+    });
+  }
+  scores.then(function(rows){
+    if(id!==showId)return;
     list.innerHTML="";
     if(!Array.isArray(rows)||!rows.length){list.appendChild(el("div","empty","No scores yet."));return}
     if(kind==="games"){
@@ -130,7 +143,7 @@ function show(){
       d.appendChild(valEl(kind,rows[i][cfg.col]));
       list.appendChild(d);
     }
-  }).catch(function(){list.innerHTML="";list.appendChild(el("div","empty","Could not load scores."))});
+  }).catch(function(){if(id!==showId)return;list.innerHTML="";list.appendChild(el("div","empty","Could not load scores."))});
 }
 document.getElementById("kind").onchange=show;
 document.getElementById("mon").onchange=function(){selMonth=this.value;show()};

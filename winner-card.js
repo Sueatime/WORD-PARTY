@@ -115,6 +115,12 @@
   function loadTop(game, cb) {
     var db = window.WP_DB;
     if (!db) { cb(null); return; }
+    if (game === "Spot the Difference" && window.loadSpotDifferenceScores) {
+      window.loadSpotDifferenceScores(db.url, db.key, curMonth())
+        .then(function (rows) { cb(rows.slice(0, 10)); })
+        .catch(function () { cb(null); });
+      return;
+    }
     fetch(db.url + "/rest/v1/leaderboard_game_totals?month=eq." + curMonth() +
       "&game=eq." + encodeURIComponent(game) +
       "&order=total.desc,viewer_name.asc&limit=10&select=viewer_name,total", { headers: { apikey: db.key } })
