@@ -5,7 +5,7 @@ var KEY = "sb_publishable_Vf0-TBuyjmtifEFAzF7row_HuK9PAnS";
 var MENU = [
  ["Color Shuffle","🎨","Shuffle"],["Color Spell","🌈","Color"],["Emoji Words","😀","Emoji"],["Guess the Country","🌍","Country"],["Guess the Picture","🖼️","Picture"],
   ["Icon Spell","🔣","Icons"],["Letter Order","🔤","Order"],["Number Code","🔢","Number"],["Secret Word","🔐","Secret"],
-  ["Spot the Difference","🔍","Odd"],["Survey Says","📊","Survey"],["Word Between","↕️","Between"],["Word Blur","🌫️","Blur"],
+  ["Spelling Bee","🐝","SpellingBee"],["Spot the Difference","🔍","Odd"],["Survey Says","📊","Survey"],["Word Between","↕️","Between"],["Word Blur","🌫️","Blur"],
   ["Word Border","📐","Border"],["Word Chain","🔗","Chain"],["Word Climb","🪜","Climb"],["Word Clues","💡","Clues"],["Word Compare","⚖️","Compare"],
   ["Word Counts","🚥","Counts"],["Word Gap","📏","Gap"],["Word Graph","📈","Graph"],["Word Jumble","🔀","Jumble"],
   ["Word Overlap","🔄","Overlap"],["Word Pixels","👾","Pixel"],["Word Related","🕸️","Related"],["Word Search","🔎","Search"],

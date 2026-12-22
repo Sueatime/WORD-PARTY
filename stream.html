@@ -296,7 +296,7 @@
       </div>
     </div>
   </div>
-  <script src="live-config.js?v=2"></script>
+  <script src="live-config.js?v=3"></script>
   <script>
     var $ = function (i) { return document.getElementById(i) }, S = null, cur = "", EXP = "", shown = "", inMenu = false, lastHint = null;
     function poll() {
@@ -317,10 +317,14 @@
     function draw() {
       var sg = shown || S.game; $("gm").textContent = inMenu ? "\uD83C\uDFE0 Choose a game" : ic(sg) + " " + sg;
 
-      var g = S.guide ? "Type your guess in the chat!" : "";
+      var guide = sg === "Spelling Bee" ? "Spell in chat on your turn!" : "Type your guess in the chat!";
+      var g = S.guide ? guide : "";
       if (g && S.play_who && S.play_who !== "all") g += " (" + SHORT[S.play_who] + " only)";
       $("gd").textContent = g;
       var voting = !!S.vote_ends_at;
+      if (sg === "Spelling Bee" && $("fr").contentWindow) {
+        $("fr").contentWindow.postMessage({ type: "wp_voting", active: voting }, location.origin);
+      }
       $("ov").hidden = !voting;
       if (voting) {
         var tot = 0; S.votes.forEach(function (v) { tot += v }); tot = tot || 1; var mx = Math.max.apply(null, S.votes);
@@ -397,8 +401,8 @@
           }
           if (typeof w.sendScore === "function" && !w.sendScore.__wp) {
             var oss = w.sendScore;
-            w.sendScore = function (u, g, p, win) {
-              if (win === true) setTimeout(function () { if (!winTimer) onWin(7000) }, 1500);
+            w.sendScore = function (u, g, p, win, roundEnd = win) {
+              if (roundEnd === true) setTimeout(function () { if (!winTimer) onWin(7000) }, 1500);
               return oss.apply(this, arguments);
             };
             w.sendScore.__wp = true;

@@ -32,6 +32,7 @@
   function setBadge(ok) {
     badge.style.background = ok ? '#27ae60' : '#e67e22';
     badge.textContent = ok ? 'Live comments: connected' : 'Live comments: connecting...';
+    window.dispatchEvent(new CustomEvent('wp_live_connection', { detail: ok }));
   }
 
   // ---- find the game's text box and submit button ----
@@ -152,9 +153,10 @@
     };
   }
   // ---- send points to the relay (saved to the leaderboard) ----
-  window.sendScore = function (user, game, points, win) {
+  // Games with multiple wins per round can signal the end separately.
+  window.sendScore = function (user, game, points, win, roundEnd) {
     if (ws && ws.readyState === 1) {
-      ws.send(JSON.stringify({ type: 'score', user: user, game: game, points: points, win: win === true }));
+      ws.send(JSON.stringify({ type: 'score', user: user, game: game, points: points, win: win === true, roundEnd: roundEnd }));
     }
   };
   // ---- scoring: 5 for the first correct viewer, 2 (once per viewer) for a guess that fits ----

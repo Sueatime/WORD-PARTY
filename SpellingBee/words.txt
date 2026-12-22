@@ -1,0 +1,504 @@
+apple|Noun|A crunchy fruit with a core and small seeds.
+basket|Noun|A woven container for carrying things.
+bench|Noun|A long seat for several people.
+blanket|Noun|A warm covering for a bed.
+bottle|Noun|A container with a narrow neck for liquids.
+bubble|Noun|A little ball of air inside a thin film.
+button|Noun|A small fastener sewn onto clothing.
+candle|Noun|A stick of wax with a wick that burns.
+carrot|Noun|An orange root vegetable.
+castle|Noun|A large fortified home with towers.
+chicken|Noun|A farm bird that lays eggs.
+clock|Noun|A device on a wall or desk that tells time.
+cloud|Noun|A mass of tiny water droplets in the sky.
+cookie|Noun|A small sweet baked treat.
+cotton|Noun|A soft white plant fiber used to make fabric.
+dance|Verb|To move your body in time with music.
+doctor|Noun|A person trained to treat sick people.
+dolphin|Noun|A playful sea mammal that uses clicks to navigate.
+dragon|Noun|A mythical creature that often breathes fire.
+eagle|Noun|A large bird of prey with sharp eyesight.
+finger|Noun|One of the long movable parts of a hand.
+forest|Noun|A large area covered with trees.
+garden|Noun|A plot of land for growing flowers or vegetables.
+grape|Noun|A small juicy fruit that grows in bunches.
+hammer|Noun|A tool for driving nails into wood.
+happy|Adjective|Feeling pleased or joyful.
+honey|Noun|A sweet golden food made by bees.
+jacket|Noun|A short coat with sleeves.
+jungle|Noun|A thick tropical forest.
+kitten|Noun|A young cat.
+ladder|Noun|Two rails with steps for climbing.
+lemon|Noun|A sour yellow citrus fruit.
+magic|Noun|The power to do seemingly impossible things.
+mango|Noun|A sweet tropical fruit with a large flat seed.
+monkey|Noun|A primate that often climbs trees and has a tail.
+monster|Noun|A frightening imaginary creature.
+mountain|Noun|A very high natural rise in the land.
+music|Noun|Sounds arranged to make melodies and rhythms.
+orange|Noun|A round citrus fruit with a thick peel.
+panda|Noun|A black and white bear that eats bamboo.
+paper|Noun|Thin sheets used for writing or printing.
+pencil|Noun|A writing tool with a graphite center.
+pepper|Noun|A spice ground from small dried berries.
+picnic|Noun|A meal packed to eat outdoors.
+pillow|Noun|A soft cushion for your head in bed.
+pizza|Noun|A baked flat dough with sauce and toppings.
+planet|Noun|A large round body that orbits a star.
+pocket|Noun|A small pouch sewn into clothing.
+potato|Noun|A starchy vegetable often made into fries.
+rabbit|Noun|A hopping animal with long ears.
+rainbow|Noun|An arc of colors in the sky after rain.
+river|Noun|A large natural stream of flowing water.
+rocket|Noun|A vehicle powered by hot gases rushing out.
+salad|Noun|A dish of mixed vegetables or fruit.
+school|Noun|A place where students go to learn.
+shadow|Noun|A dark shape made by blocking light.
+silver|Noun|A shiny gray metal used in jewelry.
+spider|Noun|An eight-legged creature that spins silk.
+spoon|Noun|A utensil with a small bowl for eating soup.
+summer|Noun|The warmest season of the year.
+table|Noun|A piece of furniture with a flat top and legs.
+tiger|Noun|A large wild cat with dark stripes.
+tomato|Noun|A juicy red fruit often used in pasta sauce.
+turtle|Noun|A reptile with a hard shell.
+umbrella|Noun|A folding cover held above your head in rain.
+window|Noun|An opening in a wall that lets in light.
+winter|Noun|The coldest season of the year.
+wizard|Noun|A person in stories who casts spells.
+yellow|Adjective|Having the bright color of a ripe lemon.
+zebra|Noun|An African animal with black and white stripes.
+brave|Adjective|Ready to face danger despite fear.
+brush|Noun|A tool with bristles for painting or cleaning.
+crown|Noun|A royal headpiece worn by a king or queen.
+dream|Noun|A story or image in your mind as you sleep.
+drink|Verb|To swallow a liquid.
+empty|Adjective|Containing nothing.
+float|Verb|To stay on the surface of water.
+fresh|Adjective|Recently made or picked.
+glass|Noun|A hard clear material used in windows.
+green|Adjective|Having the color of healthy grass.
+horse|Noun|A large animal ridden with a saddle.
+house|Noun|A building where people live.
+jump|Verb|To push yourself off the ground with your feet.
+light|Noun|Energy that lets us see things.
+lucky|Adjective|Having good fortune.
+plant|Noun|A living thing that often has roots and leaves.
+queen|Noun|A woman who rules a kingdom.
+rough|Adjective|Uneven or scratchy to the touch.
+shark|Noun|A fish with a skeleton made of cartilage.
+sleep|Verb|To rest with your eyes closed and mind at ease.
+smile|Verb|To turn up the corners of your mouth in joy.
+snail|Noun|A slow creature with a spiral shell.
+sound|Noun|Something you can hear.
+stand|Verb|To be upright on your feet.
+storm|Noun|A spell of violent weather.
+sweet|Adjective|Tasting like sugar.
+train|Noun|A line of connected vehicles on rails.
+truck|Noun|A large road vehicle for carrying goods.
+water|Noun|The clear liquid that fills oceans and lakes.
+watch|Noun|A small timepiece worn on the wrist.
+
+accident|Noun|An unexpected event that causes damage or harm.
+address|Noun|The details of where a person lives.
+animal|Noun|A living creature such as a dog or a bird.
+answer|Noun|A reply to a question.
+balloon|Noun|A stretchy bag filled with air or gas.
+banana|Noun|A curved fruit with a peel that turns yellow.
+battery|Noun|A device that stores energy to supply electricity.
+bicycle|Noun|A two-wheeled vehicle powered by pedals.
+biscuit|Noun|A small baked snack often served with tea.
+blossom|Noun|A flower on a tree or bush.
+breakfast|Noun|The first meal of the day.
+broccoli|Noun|A green vegetable with tiny tree-like tops.
+butterfly|Noun|An insect with broad wings that starts as a caterpillar.
+cabbage|Noun|A vegetable with leaves packed into a round head.
+camera|Noun|A device for taking photographs or videos.
+captain|Noun|The person in charge of a ship or team.
+cartoon|Noun|A funny drawing or an animated show.
+carpet|Noun|A thick fabric covering for a floor.
+celery|Noun|A vegetable with crunchy pale green stalks.
+cheese|Noun|A food made from the curds of milk.
+cherry|Noun|A small round fruit with a single hard pit.
+chocolate|Noun|A treat made from roasted cocoa beans.
+circle|Noun|A perfectly round flat shape.
+coconut|Noun|A tropical fruit with a hard shell and white flesh.
+coffee|Noun|A dark drink brewed from roasted beans.
+computer|Noun|An electronic machine that runs programs.
+cucumber|Noun|A long green vegetable often made into pickles.
+curtain|Noun|A hanging piece of cloth that covers a window.
+dentist|Noun|A professional who takes care of teeth.
+dinosaur|Noun|A prehistoric reptile such as a stegosaurus.
+diamond|Noun|A very hard gemstone made of carbon.
+dinner|Noun|The main meal of the day, often in the evening.
+elephant|Noun|A huge land mammal with a long trunk.
+engine|Noun|A machine that provides power to move a vehicle.
+evening|Noun|The part of the day just before night.
+exercise|Noun|Physical activity that helps keep you fit.
+factory|Noun|A building where goods are made by machines.
+feather|Noun|One of the light, soft structures covering a bird.
+festival|Noun|A special celebration with public events.
+flamingo|Noun|A tall pink bird that often stands on one leg.
+forgotten|Adjective|No longer remembered.
+fountain|Noun|A structure that sprays water into the air.
+football|Noun|A team sport played by kicking a ball toward a goal.
+giraffe|Noun|A tall spotted animal with a very long neck.
+guitar|Noun|A stringed instrument played by strumming.
+helmet|Noun|A hard covering that protects the head.
+holiday|Noun|A day set aside for rest or celebration.
+island|Noun|A piece of land surrounded by water.
+kitchen|Noun|A room where meals are prepared.
+library|Noun|A place where people can borrow books.
+lightning|Noun|A flash of electricity during a storm.
+luggage|Noun|Bags and suitcases taken on a trip.
+machine|Noun|A device with working parts that performs a task.
+magnet|Noun|An object that attracts iron.
+mirror|Noun|A surface that shows your reflection.
+mushroom|Noun|A fungus that often has a cap and a stalk.
+necklace|Noun|A piece of jewelry worn around the throat.
+octopus|Noun|A sea creature with eight flexible arms.
+orchard|Noun|A place where fruit trees are grown.
+penguin|Noun|A flightless seabird that swims with flippers.
+pumpkin|Noun|A large orange squash often carved in October.
+puzzle|Noun|A game or problem that takes thought to solve.
+sandwich|Noun|A filling served between slices of bread.
+scissors|Noun|A cutting tool with two blades and finger loops.
+skeleton|Noun|The framework of bones inside the body.
+squirrel|Noun|A small bushy-tailed animal that stores nuts.
+stomach|Noun|The organ where food mixes with digestive juices.
+thunder|Noun|The loud rumble that follows a lightning flash.
+traffic|Noun|Vehicles moving along a road.
+village|Noun|A small community in the countryside.
+afraid|Adjective|Feeling fear or worry.
+borrow|Verb|To take something with permission and return it later.
+bright|Adjective|Giving off a lot of light.
+careful|Adjective|Taking steps to avoid mistakes or harm.
+choose|Verb|To pick from several options.
+climb|Verb|To go up using your hands or feet.
+collect|Verb|To gather things together.
+compare|Verb|To look for similarities and differences.
+decide|Verb|To make a choice after thinking.
+deliver|Verb|To bring something to its destination.
+discover|Verb|To find something previously unknown.
+enough|Adjective|As much or as many as needed.
+explain|Verb|To make an idea easier to understand.
+friendly|Adjective|Kind and welcoming toward others.
+gentle|Adjective|Soft and careful in manner.
+healthy|Adjective|In good physical condition.
+hungry|Adjective|Feeling the need to eat.
+instead|Adverb|In place of something else.
+journey|Noun|A trip from one place to another.
+listen|Verb|To pay attention to a sound.
+narrow|Adjective|Having little width.
+promise|Noun|An assurance that you will do something.
+quickly|Adverb|At a fast speed.
+remember|Verb|To bring something back to mind.
+secret|Noun|Something kept hidden from others.
+smooth|Adjective|Even to the touch, without rough spots.
+special|Adjective|Different from the usual in a positive way.
+strange|Adjective|Unusual or surprising.
+together|Adverb|With one another.
+whisper|Verb|To speak very softly.
+
+adventure|Noun|An exciting experience that may involve risk.
+ambulance|Noun|A vehicle that takes patients to a hospital.
+ancient|Adjective|Belonging to the very distant past.
+anxious|Adjective|Nervous about what might happen.
+apartment|Noun|A home that occupies part of a larger building.
+appetite|Noun|A desire to eat.
+applause|Noun|The sound of people clapping in approval.
+aquarium|Noun|A tank where fish and other water creatures live.
+astronaut|Noun|A person trained to travel in space.
+audience|Noun|The people watching or listening to a performance.
+beautiful|Adjective|Very pleasing to see or hear.
+brilliant|Adjective|Exceptionally clever or bright.
+business|Noun|An organization that sells goods or services.
+calendar|Noun|A chart showing the days and months of a year.
+candidate|Noun|A person seeking a job or elected position.
+celebration|Noun|An event held to mark a happy occasion.
+cemetery|Noun|A place where people are buried.
+championship|Noun|A contest to decide who is best in a sport.
+character|Noun|A person or figure in a story.
+chemistry|Noun|The study of substances and how they react.
+cinnamon|Noun|A fragrant brown spice made from tree bark.
+competition|Noun|An event in which people try to win.
+curious|Adjective|Eager to learn or find out more.
+dangerous|Adjective|Likely to cause injury or harm.
+daughter|Noun|A female child in relation to a parent.
+delicious|Adjective|Very pleasant to taste.
+description|Noun|An account of what someone or something is like.
+dictionary|Noun|A reference that lists words and their meanings.
+difficult|Adjective|Requiring a lot of effort or skill.
+disappear|Verb|To vanish from sight.
+equipment|Noun|The tools needed for a particular activity.
+excellent|Adjective|Of extremely high quality.
+experience|Noun|Knowledge gained by doing things yourself.
+familiar|Adjective|Easy to recognize from previous encounters.
+foreign|Adjective|Coming from another country.
+government|Noun|The group of people that runs a country.
+imagination|Noun|The ability to form pictures or ideas in your mind.
+interesting|Adjective|Able to hold your attention.
+knowledge|Noun|Facts and understanding gained through learning.
+necessary|Adjective|Required for a particular purpose.
+orchestra|Noun|A large group of musicians led by a conductor.
+parachute|Noun|A canopy that slows a person's fall through the air.
+photograph|Noun|An image captured by a camera.
+restaurant|Noun|A place where customers pay to eat prepared meals.
+rhythm|Noun|A repeating pattern of beats in music.
+sincerely|Adverb|In a genuine and honest way.
+successful|Adjective|Having achieved a desired result.
+surprise|Noun|Something that happens unexpectedly.
+temperature|Noun|A measure of how hot or cold something is.
+tomorrow|Adverb|On the day after today.
+tournament|Noun|A series of matches to decide a winner.
+vegetable|Noun|A plant or part of a plant eaten as food.
+wednesday|Noun|The day between Tuesday and Thursday.
+whistle|Verb|To make a high sound by blowing through your lips.
+wonderful|Adjective|Extremely good or enjoyable.
+absent|Adjective|Missing from a place where you are expected.
+achieve|Verb|To reach a goal through effort.
+alligator|Noun|A large reptile with a broad snout and strong jaws.
+already|Adverb|Before now or sooner than expected.
+although|Conjunction|A word meaning even though.
+amazing|Adjective|Causing great wonder.
+ancestors|Noun|Relatives who lived many generations before you.
+approach|Verb|To move closer to someone or something.
+attention|Noun|The act of focusing your mind on something.
+beginning|Noun|The first part of something.
+believe|Verb|To accept that something is true.
+breathe|Verb|To take air into your lungs and let it out.
+bridge|Noun|A structure built over a river or road.
+building|Noun|A structure with walls and a roof.
+ceiling|Noun|The upper inside surface of a room.
+certain|Adjective|Completely sure of something.
+challenge|Noun|A task that tests your abilities.
+comfortable|Adjective|Feeling physically relaxed and at ease.
+complete|Adjective|Having all required parts.
+continue|Verb|To keep doing something.
+country|Noun|A nation with its own land and government.
+courage|Noun|The ability to act despite fear.
+creature|Noun|A living being, especially an animal.
+different|Adjective|Unlike something else.
+direction|Noun|The way in which someone or something moves.
+electricity|Noun|A form of energy that powers lights and appliances.
+encourage|Verb|To give someone support or confidence.
+engineer|Noun|A person who designs machines or structures.
+fortunate|Adjective|Having good luck.
+finally|Adverb|After a long time or series of events.
+frequently|Adverb|Often or many times.
+honest|Adjective|Truthful and fair.
+increase|Verb|To become larger in amount or size.
+language|Noun|A system of words or signs used to communicate.
+medicine|Noun|A substance used to treat illness.
+mystery|Noun|Something that is hard to explain.
+opposite|Adjective|Completely different or facing the other way.
+physical|Adjective|Relating to the body rather than the mind.
+possible|Adjective|Able to happen or be done.
+practice|Noun|Repeated training to improve a skill.
+pressure|Noun|Force applied over an area.
+receive|Verb|To get something that is sent or given.
+schedule|Noun|A plan showing when activities will happen.
+straight|Adjective|Without bends or curves.
+throughout|Preposition|In every part of a place or period of time.
+
+accommodate|Verb|To provide enough room for someone or something.
+achievement|Noun|Something accomplished through skill or effort.
+acquaintance|Noun|Someone you know but are not close to.
+anniversary|Noun|The yearly return of the date of an event.
+appointment|Noun|An arrangement to meet at a particular time.
+asparagus|Noun|A vegetable with long green spears.
+camouflage|Noun|A disguise that helps something blend into its surroundings.
+chandelier|Noun|A decorative hanging light with several branches.
+colleague|Noun|A person you work with.
+conscience|Noun|The inner sense of right and wrong.
+conscious|Adjective|Awake and aware of your surroundings.
+convenient|Adjective|Easy to use or suited to your needs.
+courageous|Adjective|Showing bravery in a difficult situation.
+discipline|Noun|The ability to control your own behavior.
+embarrass|Verb|To make someone feel awkward or ashamed.
+environment|Noun|The surroundings in which a living thing exists.
+especially|Adverb|To a greater degree than usual.
+extraordinary|Adjective|Very unusual or remarkable.
+guarantee|Noun|A firm promise that something will happen.
+immediately|Adverb|At once, without any delay.
+independent|Adjective|Able to act without relying on others.
+laboratory|Noun|A room equipped for scientific experiments.
+magnificent|Adjective|Extremely impressive or beautiful.
+opportunity|Noun|A favorable chance to do something.
+pronunciation|Noun|The way a word is spoken.
+abbreviation|Noun|A shortened form of a word or phrase.
+accompany|Verb|To go somewhere with someone.
+accumulate|Verb|To gather gradually over time.
+accurate|Adjective|Correct and free from mistakes.
+acknowledge|Verb|To admit or recognize that something is true.
+aggressive|Adjective|Ready to attack or argue.
+amateur|Noun|Someone who takes part for enjoyment rather than pay.
+ambiguous|Adjective|Having more than one possible meaning.
+analysis|Noun|A detailed examination of something.
+anonymous|Adjective|Having an unknown or hidden name.
+apparent|Adjective|Clearly visible or easy to see.
+appreciate|Verb|To recognize the value of something.
+architecture|Noun|The art of designing buildings.
+artificial|Adjective|Made by people instead of occurring naturally.
+assistance|Noun|Help given to someone.
+athlete|Noun|A person trained to compete in sports.
+atmosphere|Noun|The layer of gases surrounding a planet.
+attitude|Noun|A way of thinking or feeling about something.
+awkward|Adjective|Uncomfortable or difficult to handle.
+bachelor|Noun|A man who has never married.
+ballet|Noun|A form of stage dance with precise movements.
+bargain|Noun|Something bought for an unusually low price.
+bizarre|Adjective|Very strange or unexpected.
+bouquet|Noun|A bunch of flowers arranged together.
+brochure|Noun|A small booklet giving information.
+bureau|Noun|An office that provides a particular service.
+catastrophe|Noun|A sudden event causing great damage.
+category|Noun|A group of things that share a feature.
+chauffeur|Noun|Someone employed to drive a private car.
+civilian|Noun|A person outside the armed forces and police.
+committee|Noun|A group chosen to make decisions together.
+communicate|Verb|To share information or ideas.
+community|Noun|People living in the same area or sharing interests.
+concentrate|Verb|To focus all your attention on one thing.
+confident|Adjective|Sure of your own abilities.
+considerable|Adjective|Large enough to be important.
+contribute|Verb|To give something toward a shared goal.
+controversy|Noun|A public disagreement about an issue.
+cooperate|Verb|To work together toward a common goal.
+coincidence|Noun|Events that match by chance.
+criticism|Noun|An expression of disapproval or an evaluation.
+cupboard|Noun|A storage space with shelves and doors.
+definitely|Adverb|Without any doubt.
+desperate|Adjective|Feeling that almost all hope is lost.
+determination|Noun|The resolve to keep trying despite difficulties.
+development|Noun|The process of growing or improving.
+dilemma|Noun|A difficult choice between alternatives.
+disappoint|Verb|To fail to meet someone's hopes.
+drought|Noun|A long period with very little rain.
+efficient|Adjective|Working well with little waste.
+eligible|Adjective|Meeting the requirements to take part.
+emergency|Noun|A serious situation requiring immediate action.
+enthusiasm|Noun|Strong excitement about something.
+essential|Adjective|Absolutely needed.
+exaggerate|Verb|To make something seem greater than it is.
+exception|Noun|A case that falls outside a general rule.
+exhausted|Adjective|Extremely tired.
+existence|Noun|The state of being real or alive.
+explanation|Noun|An account of how or why something happens.
+fascinating|Adjective|So interesting that it holds your attention.
+fluorescent|Adjective|Glowing when exposed to certain kinds of light.
+fortunately|Adverb|As a result of good luck.
+generous|Adjective|Willing to give more than expected.
+gradually|Adverb|Little by little over time.
+handkerchief|Noun|A small cloth for wiping your face or nose.
+height|Noun|The distance from bottom to top.
+hesitate|Verb|To pause before acting because of uncertainty.
+humorous|Adjective|Funny or amusing.
+identical|Adjective|Exactly alike in every detail.
+illegal|Adjective|Against the law.
+illusion|Noun|Something that tricks the senses.
+imaginary|Adjective|Existing only in the mind.
+innocent|Adjective|Free from blame for a wrongdoing.
+interrupt|Verb|To break in while someone else is speaking.
+leisure|Noun|Free time for rest and enjoyment.
+
+acquiescence|Noun|Quiet acceptance without protest.
+aesthetic|Adjective|Relating to beauty and artistic taste.
+allegiance|Noun|Loyalty to a person, group or country.
+alliteration|Noun|The repetition of an initial sound in nearby words.
+ambidextrous|Adjective|Able to use either hand equally well.
+anachronism|Noun|Something placed in the wrong period of history.
+anemone|Noun|A sea animal with tentacles that looks like a flower.
+anonymity|Noun|The state of keeping your identity unknown.
+archipelago|Noun|A group of islands.
+arithmetic|Noun|The study of basic operations with numbers.
+asymmetrical|Adjective|Having two sides that do not match.
+authenticity|Noun|The quality of being real or genuine.
+autobiography|Noun|A person's life story written by that person.
+belligerent|Adjective|Hostile and eager to fight.
+benevolent|Adjective|Kind and eager to help others.
+bougainvillea|Noun|A climbing plant with bright leaves around tiny flowers.
+bureaucracy|Noun|A system of government run by many officials.
+cacophony|Noun|A harsh mixture of unpleasant sounds.
+calligraphy|Noun|The art of decorative handwriting.
+camaraderie|Noun|The friendship felt by people who share experiences.
+capricious|Adjective|Changing moods or plans suddenly and often.
+caricature|Noun|A comic portrait that exaggerates someone's features.
+chameleon|Noun|A lizard famous for changing its color.
+choreography|Noun|The planned sequence of movements in a dance.
+chrysanthemum|Noun|A garden flower with many petals that blooms in autumn.
+circumference|Noun|The distance around a circle.
+clairvoyant|Noun|Someone who claims to see events beyond normal sight.
+collaboration|Noun|The act of working together on a project.
+commemorate|Verb|To honor the memory of a person or event.
+compatibility|Noun|The ability to work or live well together.
+comprehensive|Adjective|Covering all or nearly all aspects of something.
+connoisseur|Noun|An expert judge of taste or quality.
+conscientious|Adjective|Careful to do a task thoroughly and correctly.
+consequence|Noun|A result of an action or decision.
+contemporary|Adjective|Belonging to the present time.
+contradiction|Noun|A statement that conflicts with another.
+correspondence|Noun|An exchange of written messages.
+counterfeit|Adjective|Made to imitate something genuine in order to deceive.
+crystallization|Noun|The formation of regular solid shapes from a liquid.
+curiosity|Noun|A strong desire to find out more.
+deceitful|Adjective|Deliberately misleading or dishonest.
+deteriorate|Verb|To become worse in quality or condition.
+diaphragm|Noun|The muscle below the lungs that helps you breathe.
+disastrous|Adjective|Causing great damage or serious trouble.
+discrepancy|Noun|A difference between things that should agree.
+discrimination|Noun|Unfair treatment based on a person's identity.
+disillusioned|Adjective|Disappointed after learning the truth about something.
+eccentricity|Noun|A habit that seems unusual to other people.
+electromagnetic|Adjective|Relating to both electric and magnetic fields.
+embarrassment|Noun|The feeling of being awkward or ashamed.
+entrepreneur|Noun|Someone who starts a business and takes financial risks.
+ephemeral|Adjective|Lasting only a very short time.
+equilibrium|Noun|A state of balance between opposing forces.
+eucalyptus|Noun|An Australian tree whose leaves are eaten by koalas.
+exhilarating|Adjective|Making someone feel excited and full of energy.
+exquisite|Adjective|Extremely beautiful or finely made.
+extraterrestrial|Adjective|Coming from beyond Earth.
+fahrenheit|Noun|A temperature scale on which water freezes at 32 degrees.
+flabbergasted|Adjective|Extremely surprised or shocked.
+flamboyant|Adjective|Bold and colorful in a way that attracts attention.
+gargantuan|Adjective|Enormous in size or amount.
+hierarchy|Noun|A system that arranges people or things by rank.
+hippopotamus|Noun|A massive African mammal that spends much time in water.
+hypothetical|Adjective|Based on an imagined situation.
+idiosyncrasy|Noun|A distinctive personal habit or quirk.
+indispensable|Adjective|So important that you cannot do without it.
+infrastructure|Noun|Basic systems such as roads and power lines.
+instantaneous|Adjective|Happening without any delay.
+intermittent|Adjective|Stopping and starting at intervals.
+irresistible|Adjective|Too appealing to turn down.
+kaleidoscope|Noun|A tube with mirrors that produces shifting patterns.
+lieutenant|Noun|A military officer ranking just below a captain in an army.
+maintenance|Noun|Work done to keep something in good condition.
+millennium|Noun|A period of one thousand years.
+metamorphosis|Noun|A major change of form, as in a caterpillar becoming a moth.
+mischievous|Adjective|Playfully causing trouble.
+miscellaneous|Adjective|Made up of various unrelated things.
+mnemonic|Noun|A device or trick that helps you remember something.
+nauseous|Adjective|Feeling as if you might vomit.
+onomatopoeia|Noun|The use of words that imitate sounds, such as buzz.
+ophthalmologist|Noun|A medical doctor who specializes in eyes.
+parallelism|Noun|The use of matching grammatical structures.
+parliamentary|Adjective|Relating to a country's lawmaking assembly.
+perseverance|Noun|Continued effort despite obstacles.
+phenomenon|Noun|An event or fact that can be observed.
+philosophical|Adjective|Relating to deep questions about reality and knowledge.
+photosynthesis|Noun|The process plants use to make sugars with sunlight.
+pneumonia|Noun|An infection that inflames air sacs in the lungs.
+psychology|Noun|The study of the mind and behavior.
+questionnaire|Noun|A set of written questions used to gather information.
+reconnaissance|Noun|A survey of an area to gather information.
+refrigerator|Noun|An appliance that keeps food cold.
+responsibility|Noun|A duty you are expected to carry out.
+rhinoceros|Noun|A large thick-skinned mammal with a horn on its nose.
+silhouette|Noun|A dark outline seen against a brighter background.
+simultaneously|Adverb|At exactly the same time.
+spontaneous|Adjective|Happening naturally without advance planning.
+superstitious|Adjective|Believing that certain actions bring good or bad luck.
+unnecessary|Adjective|More than is needed.
+vocabulary|Noun|The set of words a person knows and uses.
