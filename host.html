@@ -182,7 +182,7 @@
       <p class="mu">The relay closes each vote. Keep this page open as a backup.</p>
     </div>
   </main>
-  <script src="live-config.js?v=5"></script>
+  <script src="live-config.js?v=6"></script>
   <script>
     var $ = function (i) { return document.getElementById(i) }, S = null, CODE = localStorage.getItem("wp_code") || "", busy = false, filled = false;
     function rnd(a, n) { return a.slice().sort(function () { return Math.random() - .5 }).slice(0, n) }
@@ -212,6 +212,7 @@
     function draw() {
       $("gm").textContent = ic(S.game) + " " + S.game + " · Round " + S.round;
       $("vdue").textContent = isEliminationGame(S.game) ? "Vote after this session" : "Vote after this round";
+      $("solve").disabled = isEliminationGame(S.game);
       var hasHint = HINT_GAMES.indexOf(S.game) >= 0; $("hintbtn").disabled = !hasHint;
       if (!hasHint && !$("hmsg").textContent) $("hmsg").textContent = "This game has no hint button.";
       else if (hasHint && $("hmsg").textContent === "This game has no hint button.") $("hmsg").textContent = "";
@@ -237,7 +238,7 @@
       if (e && n >= e + LATE_MS && !busy) { busy = true; closeVote().catch(function () { }).then(function () { busy = false }) }
     }
     $("solve").onclick = function () {
-      if (!S || S.vote_ends_at) return;
+      if (!S || S.vote_ends_at || isEliminationGame(S.game)) return;
       if (S.next_vote_at && Date.now() >= new Date(S.next_vote_at).getTime()) openVote();
       else patch({ round: S.round + 1, log: "Round solved" });
     };

@@ -17,6 +17,7 @@
   var RELAY = 'wss://tiktok-relay-7iss.onrender.com';
   var ws = null;
   var wait = 2000;
+  var sessionVote = null;
 
   // ---- small status badge (green = connected, orange = connecting) ----
   var badge = document.createElement('div');
@@ -142,10 +143,15 @@
     ws.onmessage = function (e) {
       try {
         var d = JSON.parse(e.data);
+        if (d.type === 'session_vote') {
+          if (sessionVote && d.requestId === sessionVote.id) sessionVote.finish(d.opened === null ? null : d.opened === true);
+          return;
+        }
         handleComment(d.user, d.comment);
       } catch (err) { }
     };
     ws.onclose = function () {
+      if (sessionVote) sessionVote.finish(null);
       setBadge(false);
       wait = Math.min(wait * 1.5, 15000);
       setTimeout(connect, wait);
@@ -154,6 +160,23 @@
       try { ws.close(); } catch (e) { }
     };
   }
+  // Elimination games request a vote only after their final standings have finished.
+  window.requestSessionVote = function (game, players) {
+    if (!ws || ws.readyState !== 1 || !Number.isInteger(window.wpLiveRound)) return Promise.resolve(null);
+    return new Promise(function (resolve) {
+      var id = Date.now();
+      var timeout = setTimeout(function () { finish(null); }, 15000);
+      function finish(opened) {
+        clearTimeout(timeout);
+        sessionVote = null;
+        resolve(opened);
+      }
+      sessionVote = { id: id, finish: finish };
+      try {
+        ws.send(JSON.stringify({ type: 'session_end', game: game, players: players, liveRound: window.wpLiveRound, requestId: id }));
+      } catch (e) { finish(null); }
+    });
+  };
   // ---- send points to the relay (saved to the leaderboard) ----
   // Games with multiple wins per round can signal the end separately.
   window.sendScore = function (user, game, points, win, roundEnd) {

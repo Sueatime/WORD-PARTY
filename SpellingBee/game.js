@@ -274,12 +274,7 @@
         else nextTurn();
         break;
       case 'finished':
-        players = [];
-        turn = -1;
-        round = 0;
-        phase = 'lobby';
-        if (recordingLevel !== levelIndex()) loadVoice();
-        else render();
+        nextSession();
         break;
     }
   }
@@ -344,7 +339,18 @@
     chime([523, 659, 784, 1047], 0.19);
     startClock(12000);
     render();
-    if (!demo) window.dispatchEvent(new Event('wp_session_end'));
+  }
+
+  async function nextSession() {
+    // Keep the standings visible until the stream decides whether to open a vote.
+    drawClock();
+    if (!demo && await window.wpBeforeNextSession?.(players.map(player => player.name))) return;
+    players = [];
+    turn = -1;
+    round = 0;
+    phase = 'lobby';
+    if (recordingLevel !== levelIndex()) loadVoice();
+    else render();
   }
 
   function comment(user, text) {

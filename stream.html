@@ -302,12 +302,15 @@
       </div>
     </div>
   </div>
-  <script src="live-config.js?v=5"></script>
+  <script src="live-config.js?v=6"></script>
   <script>
     var $ = function (i) { return document.getElementById(i) }, S = null, cur = "", EXP = "", shown = "", inMenu = false, lastHint = null;
+    var choosing = false;
     function poll() {
+      if (choosing) return;
+      var previous = cur;
       getState().then(function (s) {
-        if (!s || !s.game) return;
+        if (choosing || cur !== previous || !s || !s.game) return;
         var key = s.game + "|" + s.round;
         if (key !== cur) { cur = key; EXP = slug(s.game); shown = s.game; inMenu = false; $("fr").src = EXP + "/"; $("fr").hidden = false; $("wait").hidden = true }
         S = s; draw();
@@ -353,11 +356,17 @@
     // and the vote countdown starts again from that moment.
     function chooseGame(name) {
       var code = null; try { code = localStorage.getItem("wp_code") } catch (e) { }
-      if (!code || !S || S.vote_ends_at) return;
-      var old = cur, rd = (Number(S.round) || 0) + 1, im = Number(S.interval_min) || 20;
+      if (!S) return;
+      if (!code || S.vote_ends_at) {
+        if (name === S.game) return S.round;
+        cur = ""; poll(); return;
+      }
+      var rd = (Number(S.round) || 0) + 1, im = Number(S.interval_min) || 20;
+      choosing = true;
       cur = name + "|" + rd;
-      rpc("set_state", { code: code, patch: { game: name, round: rd, next_vote_at: new Date(Date.now() + im * 60000).toISOString(), log: "Game chosen from the menu: " + name } })
-        .then(function (ok) { if (ok !== true) cur = old }).catch(function () { cur = old });
+      rpc("set_state", { code: code, patch: { game: name, round: rd, options: [], votes: [0, 0, 0, 0, 0, 0, 0, 0], vote_ends_at: "", next_vote_at: new Date(Date.now() + im * 60000).toISOString(), log: "Game chosen from the menu: " + name } })
+        .then(function (ok) { if (ok !== true) cur = "" }).catch(function () { cur = "" })
+        .then(function () { choosing = false; poll() });
       return rd;
     }
     $("fr").addEventListener("load", function () {
@@ -370,8 +379,9 @@
         var f = /\./.test(p[p.length - 1] || "") ? p[p.length - 2] : p[p.length - 1];
         var name = ""; for (var i = 0; i < MENU.length; i++)if (MENU[i][2] === f) name = MENU[i][0];
         if (!name) { inMenu = true; if (S) draw(); return }
+        var fromMenu = inMenu;
         inMenu = false; shown = name;
-        var round = S && name === S.game ? S.round : chooseGame(name);
+        var round = S && name === S.game && !fromMenu ? S.round : chooseGame(name);
         if (round != null) hookGame(w, name, round);
         if (S) draw();
       } catch (e) { }
@@ -382,15 +392,15 @@
     var winTimer = null;
     function fireVote(game, round, current) {
       winTimer = null;
-      if (!current()) return;
+      if (!current()) return Promise.resolve(false);
       var code = null; try { code = localStorage.getItem("wp_code") } catch (e) { }
-      if (!code) return;
-      getState().then(function (s) {
-        if (!current() || !s || s.game !== game || s.round !== round || s.vote_ends_at) return;
-        if (!(s.next_vote_at && new Date(s.next_vote_at).getTime() <= Date.now())) return;
+      return getState().then(function (s) {
+        if (!current() || !s || s.game !== game || s.round !== round) return false;
+        if (s.vote_ends_at) return true;
+        if (!code || !(s.next_vote_at && new Date(s.next_vote_at).getTime() <= Date.now())) return false;
         var secs = Number(s.vote_secs) || 35;
-        return rpc("set_state", { code: code, patch: { options: pickVoteOptions(s.game), votes: [0, 0, 0, 0, 0, 0, 0, 0], vote_ends_at: new Date(Date.now() + secs * 1000).toISOString(), log: "Vote opened after the leaderboard screens" } });
-      }).catch(function () { });
+        return rpc("set_state", { code: code, patch: { options: pickVoteOptions(s.game), votes: [0, 0, 0, 0, 0, 0, 0, 0], vote_ends_at: new Date(Date.now() + secs * 1000).toISOString(), log: "Vote opened after the leaderboard screens" } }).then(function (ok) { return ok === true });
+      }).catch(function () { return false });
     }
     function hookGame(w, game, round) {
       var doc = w.document, tries = 0;
@@ -402,11 +412,18 @@
         clearTimeout(winTimer);
         winTimer = setTimeout(function () { fireVote(game, round, current) }, ms);
       }
-      // Elimination games report one win per word. Only the final standings
-      // can open a scheduled vote, even when the session ends with no scores.
+      w.wpLiveRound = round;
+      // The game awaits this callback after displaying its final standings.
       if (isEliminationGame(game)) {
-        w.wpLiveRound = round;
-        w.addEventListener("wp_session_end", function () { onWin(8500) });
+        w.wpBeforeNextSession = async function (players) {
+          if (!current()) return false;
+          var opened = null;
+          try {
+            if (typeof w.requestSessionVote === "function") opened = await w.requestSessionVote(game, players);
+          } catch (e) { }
+          if (opened !== null) return opened;
+          return fireVote(game, round, current);
+        };
         return;
       }
       var iv = setInterval(function () {

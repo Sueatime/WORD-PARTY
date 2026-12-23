@@ -152,7 +152,13 @@
       players.slice(0, 3).forEach((player, i) => award(player, bonuses[i], false, i === 0));
     }
     clock(12000);
-    if (!demo) window.dispatchEvent(new Event('wp_session_end'));
+  }
+
+  async function nextSession() {
+    // Keep the standings visible until the stream decides whether to open a vote.
+    clock(0);
+    if (!demo && await window.wpBeforeNextSession?.(players.map(player => player.name))) return;
+    lobby();
   }
 
   function tick() {
@@ -166,7 +172,7 @@
       deadline += duration;
       render();
     } else if (phase === 'play' || phase === 'grace') resolveRound();
-    else if (phase === 'final') lobby();
+    else if (phase === 'final') nextSession();
     else if (phase === 'result' && (active().length === 1 || misses === 2)) finish();
     else startRound();
   }
