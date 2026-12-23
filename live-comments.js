@@ -22,7 +22,8 @@
   var badge = document.createElement('div');
   badge.className = 'wp-live-status';
   badge.style.cssText =
-    'position:fixed;left:8px;bottom:8px;z-index:99999;padding:4px 10px;' +
+    'position:fixed;left:calc(8px + env(safe-area-inset-left,0px));' +
+    'bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:99999;padding:4px 10px;' +
     'border-radius:12px;font:12px sans-serif;color:#fff;background:#e67e22;' +
     'opacity:.85;pointer-events:none';
   badge.textContent = 'Live comments: connecting...';
@@ -157,7 +158,10 @@
   // Games with multiple wins per round can signal the end separately.
   window.sendScore = function (user, game, points, win, roundEnd) {
     if (ws && ws.readyState === 1) {
-      ws.send(JSON.stringify({ type: 'score', user: user, game: game, points: points, win: win === true, roundEnd: roundEnd }));
+      ws.send(JSON.stringify({
+        type: 'score', user: user, game: game, points: points, win: win === true,
+        roundEnd: roundEnd, liveRound: window.wpLiveRound
+      }));
     }
   };
   // ---- scoring: 5 for the first correct viewer, 2 (once per viewer) for a guess that fits ----

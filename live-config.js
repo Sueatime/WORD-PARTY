@@ -18,6 +18,9 @@ var SHORT = {follow:"Followers",fan:"Fan club members",sub:"Subscribers",mod:"Mo
 function find(n){for(var i=0;i<MENU.length;i++)if(MENU[i][0]===n)return i;return -1}
 function ic(n){var i=find(n);return i<0?"":MENU[i][1]}
 function slug(n){var i=find(n);return i<0?"":MENU[i][2]}
+function isEliminationGame(name) {
+  return name === "Word Knockout" || name === "Spelling Bee";
+}
 function pickVoteOptions(currentGame) {
   var names = MENU.map(function (game) { return game[0]; }).filter(function (name) {
     return name !== currentGame;

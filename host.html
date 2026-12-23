@@ -182,7 +182,7 @@
       <p class="mu">The relay closes each vote. Keep this page open as a backup.</p>
     </div>
   </main>
-  <script src="live-config.js?v=4"></script>
+  <script src="live-config.js?v=5"></script>
   <script>
     var $ = function (i) { return document.getElementById(i) }, S = null, CODE = localStorage.getItem("wp_code") || "", busy = false, filled = false;
     function rnd(a, n) { return a.slice().sort(function () { return Math.random() - .5 }).slice(0, n) }
@@ -211,6 +211,7 @@
     }
     function draw() {
       $("gm").textContent = ic(S.game) + " " + S.game + " · Round " + S.round;
+      $("vdue").textContent = isEliminationGame(S.game) ? "Vote after this session" : "Vote after this round";
       var hasHint = HINT_GAMES.indexOf(S.game) >= 0; $("hintbtn").disabled = !hasHint;
       if (!hasHint && !$("hmsg").textContent) $("hmsg").textContent = "This game has no hint button.";
       else if (hasHint && $("hmsg").textContent === "This game has no hint button.") $("hmsg").textContent = "";
@@ -231,7 +232,8 @@
     function tick() {
       if (!S) return;
       var n = Date.now(), e = S.vote_ends_at ? new Date(S.vote_ends_at).getTime() : 0, d = S.next_vote_at ? new Date(S.next_vote_at).getTime() : 0;
-      $("cd").textContent = e ? (n < e ? "Voting ends in " + fmt(e - n) : "Counting votes…") : (d && n >= d ? "Vote opens when this round ends" : "Next vote in " + fmt(d - n));
+      var due = isEliminationGame(S.game) ? "Vote opens after the final standings" : "Vote opens when this round ends";
+      $("cd").textContent = e ? (n < e ? "Voting ends in " + fmt(e - n) : "Counting votes…") : (d && n >= d ? due : "Next vote in " + fmt(d - n));
       if (e && n >= e + LATE_MS && !busy) { busy = true; closeVote().catch(function () { }).then(function () { busy = false }) }
     }
     $("solve").onclick = function () {
@@ -248,7 +250,7 @@
       }).catch(function () { $("hmsg").textContent = "Hint not sent." });
     };
     $("vnow").onclick = function () { if (S && !S.vote_ends_at) openVote() };
-    $("vdue").onclick = function () { if (S && !S.vote_ends_at) patch({ next_vote_at: iso(Date.now()), log: "Vote will open when this round ends" }) };
+    $("vdue").onclick = function () { if (S && !S.vote_ends_at) patch({ next_vote_at: iso(Date.now()), log: $("vdue").textContent }) };
     $("tabtn").onclick = function () { var w = $("ta").value.trim().toUpperCase(); if (w) rpc("set_answer", { code: CODE, new_answer: w }).then(poll) };
     $("sset").onclick = function () {
       var im = +$("im").value || 20, p = { interval_min: im, vote_secs: +$("vs").value || 35, guide: $("gd").checked, play_who: $("pw").value, vote_who: $("vw").value, log: "Settings saved" };

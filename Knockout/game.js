@@ -152,6 +152,7 @@
       players.slice(0, 3).forEach((player, i) => award(player, bonuses[i], false, i === 0));
     }
     clock(12000);
+    if (!demo) window.dispatchEvent(new Event('wp_session_end'));
   }
 
   function tick() {

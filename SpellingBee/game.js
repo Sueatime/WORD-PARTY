@@ -344,6 +344,7 @@
     chime([523, 659, 784, 1047], 0.19);
     startClock(12000);
     render();
+    if (!demo) window.dispatchEvent(new Event('wp_session_end'));
   }
 
   function comment(user, text) {

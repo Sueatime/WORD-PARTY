@@ -302,7 +302,7 @@
       </div>
     </div>
   </div>
-  <script src="live-config.js?v=4"></script>
+  <script src="live-config.js?v=5"></script>
   <script>
     var $ = function (i) { return document.getElementById(i) }, S = null, cur = "", EXP = "", shown = "", inMenu = false, lastHint = null;
     function poll() {
@@ -330,7 +330,7 @@
       if (g && S.play_who && S.play_who !== "all") g += " (" + SHORT[S.play_who] + " only)";
       $("gd").textContent = g;
       var voting = !!S.vote_ends_at;
-      if ((sg === "Spelling Bee" || sg === "Word Knockout") && $("fr").contentWindow) {
+      if (isEliminationGame(sg) && $("fr").contentWindow) {
         $("fr").contentWindow.postMessage({ type: "wp_voting", active: voting }, location.origin);
       }
       $("ov").hidden = !voting;
@@ -346,7 +346,7 @@
       if (!S) return;
       var n = Date.now(), e = S.vote_ends_at ? new Date(S.vote_ends_at).getTime() : 0, d = S.next_vote_at ? new Date(S.next_vote_at).getTime() : 0;
       if (e) { var t = fmt(e - n); $("cd").textContent = "Voting ends in " + t; $("rd").textContent = "Voting " + t }
-      else if (d && n >= d) $("rd").textContent = "Vote after this round";
+      else if (d && n >= d) $("rd").textContent = isEliminationGame(S.game) ? "Vote after final standings" : "Vote after this round";
       else if (d) $("rd").textContent = "Next vote in " + fmt(d - n);
     }
     // The menu button inside the game works. A game picked from the menu becomes the live game
@@ -358,9 +358,11 @@
       cur = name + "|" + rd;
       rpc("set_state", { code: code, patch: { game: name, round: rd, next_vote_at: new Date(Date.now() + im * 60000).toISOString(), log: "Game chosen from the menu: " + name } })
         .then(function (ok) { if (ok !== true) cur = old }).catch(function () { cur = old });
+      return rd;
     }
     $("fr").addEventListener("load", function () {
-      hookGame();
+      clearTimeout(winTimer);
+      winTimer = null;
       try {
         var w = $("fr").contentWindow;
         if (w.location.href === "about:blank") return;
@@ -369,7 +371,8 @@
         var name = ""; for (var i = 0; i < MENU.length; i++)if (MENU[i][2] === f) name = MENU[i][0];
         if (!name) { inMenu = true; if (S) draw(); return }
         inMenu = false; shown = name;
-        if (S && name !== S.game) chooseGame(name);
+        var round = S && name === S.game ? S.round : chooseGame(name);
+        if (round != null) hookGame(w, name, round);
         if (S) draw();
       } catch (e) { }
     });
@@ -377,25 +380,37 @@
     // The game page shows the winner card and starts its next round after the card is finished.
     // We watch for that win here, wait the same time, and then open the vote (if one is due).
     var winTimer = null;
-    function onWin(ms) {
-      if (winTimer) clearTimeout(winTimer);
-      winTimer = setTimeout(fireVote, ms);
-    }
-    function fireVote() {
+    function fireVote(game, round, current) {
       winTimer = null;
+      if (!current()) return;
       var code = null; try { code = localStorage.getItem("wp_code") } catch (e) { }
       if (!code) return;
       getState().then(function (s) {
-        if (!s || s.vote_ends_at) return;
+        if (!current() || !s || s.game !== game || s.round !== round || s.vote_ends_at) return;
         if (!(s.next_vote_at && new Date(s.next_vote_at).getTime() <= Date.now())) return;
         var secs = Number(s.vote_secs) || 35;
         return rpc("set_state", { code: code, patch: { options: pickVoteOptions(s.game), votes: [0, 0, 0, 0, 0, 0, 0, 0], vote_ends_at: new Date(Date.now() + secs * 1000).toISOString(), log: "Vote opened after the leaderboard screens" } });
       }).catch(function () { });
     }
-    function hookGame() {
-      var w, tries = 0;
-      try { w = $("fr").contentWindow; void w.location.href } catch (e) { return }
+    function hookGame(w, game, round) {
+      var doc = w.document, tries = 0;
+      function current() {
+        return cur === game + "|" + round && $("fr").contentDocument === doc;
+      }
+      function onWin(ms) {
+        if (!current()) return;
+        clearTimeout(winTimer);
+        winTimer = setTimeout(function () { fireVote(game, round, current) }, ms);
+      }
+      // Elimination games report one win per word. Only the final standings
+      // can open a scheduled vote, even when the session ends with no scores.
+      if (isEliminationGame(game)) {
+        w.wpLiveRound = round;
+        w.addEventListener("wp_session_end", function () { onWin(8500) });
+        return;
+      }
       var iv = setInterval(function () {
+        if (!current()) { clearInterval(iv); return }
         tries++;
         try {
           if (w.WinnerCard && typeof w.WinnerCard.show === "function" && !w.WinnerCard.__wp) {
