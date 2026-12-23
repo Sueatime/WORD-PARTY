@@ -276,6 +276,12 @@
         font-size: 18px
       }
     }
+    @media(max-width:760px) {
+      #bar.knockout { flex-wrap: wrap; gap: 4px; padding: 5px 8px; font-size: 16px }
+      #bar.knockout .guide { order: 1; flex-basis: 100%; font-size: 15px }
+      #bar.knockout .rd { font-size: 14px; padding: 2px 6px }
+      #bar.knockout .guide:empty, #bar.knockout .rd:empty { display: none }
+    }
   </style>
 </head>
 
@@ -296,7 +302,7 @@
       </div>
     </div>
   </div>
-  <script src="live-config.js?v=3"></script>
+  <script src="live-config.js?v=4"></script>
   <script>
     var $ = function (i) { return document.getElementById(i) }, S = null, cur = "", EXP = "", shown = "", inMenu = false, lastHint = null;
     function poll() {
@@ -318,11 +324,13 @@
       var sg = shown || S.game; $("gm").textContent = inMenu ? "\uD83C\uDFE0 Choose a game" : ic(sg) + " " + sg;
 
       var guide = sg === "Spelling Bee" ? "Spell in chat on your turn!" : "Type your guess in the chat!";
+      $("bar").classList.toggle("knockout", sg === "Word Knockout");
+      if (sg === "Word Knockout") guide = "Match the clue to stay in!";
       var g = S.guide ? guide : "";
       if (g && S.play_who && S.play_who !== "all") g += " (" + SHORT[S.play_who] + " only)";
       $("gd").textContent = g;
       var voting = !!S.vote_ends_at;
-      if (sg === "Spelling Bee" && $("fr").contentWindow) {
+      if ((sg === "Spelling Bee" || sg === "Word Knockout") && $("fr").contentWindow) {
         $("fr").contentWindow.postMessage({ type: "wp_voting", active: voting }, location.origin);
       }
       $("ov").hidden = !voting;

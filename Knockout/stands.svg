@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 118" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="haze" x2="0" y2="1">
+      <stop stop-color="#14122b"/><stop offset="1" stop-color="#735bbd"/>
+    </linearGradient>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#b8f5ff" stop-opacity=".48"/><stop offset="1" stop-color="#b8f5ff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="crowd" width="102" height="56" patternUnits="userSpaceOnUse">
+      <g fill="#30295e">
+        <circle cx="10" cy="20" r="8"/><circle cx="33" cy="14" r="7"/><circle cx="58" cy="24" r="9"/>
+        <circle cx="81" cy="12" r="8"/>
+        <path d="M0 56V36Q10 17 20 36Q33 8 46 31L58 32L69 34Q79 7 94 28L102 36V56Z"/>
+      </g>
+      <path d="M32 34L18 8M80 29L98 6M54 42L45 21" fill="none" stroke="#30295e" stroke-width="7" stroke-linecap="round"/>
+      <path d="M17 8L13 1M98 6L101 1" stroke="#ffcd52" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="55" cy="5" r="2.6" fill="#fffbf0"/>
+    </pattern>
+    <g id="lamp">
+      <path d="M-40 0L282 108H-56L38 0" fill="url(#beam)"/>
+      <rect x="-51" y="-19" width="102" height="40" fill="#211c48" stroke="#5d5787" stroke-width="4" rx="6"/>
+      <path d="M-40-8H41M-40 8H41" stroke="#b6cfff" stroke-width="15" stroke-linecap="round" stroke-dasharray=".1 16"/>
+      <path d="M-40-8H41M-40 8H41" stroke="#fffed8" stroke-width="10" stroke-linecap="round" stroke-dasharray=".1 16"/>
+    </g>
+    <g id="spark" fill="#fff5e4"><path d="M0-14L3-3L13 0L3 3L0 14L-3 3L-13 0L-3-3Z"/></g>
+  </defs>
+  <path fill="url(#haze)" d="M0 0H800V118H0Z"/>
+  <rect y="58" width="800" height="60" fill="url(#crowd)"/>
+  <use href="#lamp" transform="translate(86 38) rotate(-14)"/>
+  <use href="#lamp" transform="translate(714 38) scale(-1 1) rotate(-14)"/>
+  <use href="#spark" x="170" y="46"/><use href="#spark" x="592" y="67"/>
+  <use href="#spark" transform="translate(269 51) scale(.6)"/>
+  <use href="#spark" transform="translate(644 30) scale(.6)"/>
+  <path stroke="#1a1538" stroke-width="12" d="M0 87H800M0 105H800"/>
+  <path stroke="#ff5865" stroke-width="7" d="M0 86H800"/>
+  <path stroke="#ebe7ff" stroke-width="7" d="M0 104H800"/>
+  <path stroke="#4a8af6" stroke-width="6" d="M0 115H800"/>
+</svg>

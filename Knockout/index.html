@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Word Knockout · Word Party</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Interchangeable features let each player keep the same fighter across rounds. -->
+  <svg class="parts" width="0" height="0" aria-hidden="true">
+    <defs>
+      <g id="mitt">
+        <rect x="7" y="17" width="22" height="15" rx="4" fill="#fff7df"/>
+        <path d="M8 23Q2 21 2 13Q2 1 14 1H18Q29 1 29 12Q36 14 31 21Q27 26 18 25Z" fill="var(--gloves)"/>
+        <path d="M5 16Q16 25 30 15Q31 25 15 23Q6 22 5 16" fill="#201744" opacity=".35" stroke="none"/>
+        <path d="M29 12Q22 9 21 16" fill="none" stroke-width="2.4"/>
+        <path d="M9 10Q10 6 16 6" stroke="#fff7ef" fill="none" stroke-width="3.6"/>
+      </g>
+      <g id="cat">
+        <path d="M29 39L29 11Q29 4 36 9L54 20H67L85 9Q91 5 91 12V39Z"/>
+        <path d="M35 27V16L46 23M85 27V16L74 23" fill="#f58485" stroke="none"/>
+      </g>
+      <g id="bear">
+        <circle cx="33" cy="26" r="14"/><circle cx="87" cy="26" r="14"/>
+        <path d="M27 28a6 6 0 1 1 12 0M81 28a6 6 0 1 1 12 0" fill="#572959" stroke="none"/>
+      </g>
+      <g id="bunny">
+        <path d="M40 25Q17 6 34 2Q44 0 53 23M68 24Q78-4 89 3Q101 11 79 27"/>
+        <path d="M36 9L43 19M86 9L78 19" stroke="#f78c92" stroke-width="5"/>
+      </g>
+      <g id="bird">
+        <path d="M49 25Q30-6 56 11Q63-7 69 13Q90 1 73 25" fill="#ff5760"/>
+      </g>
+      <g id="frog">
+        <circle cx="38" cy="24" r="12"/><circle cx="82" cy="24" r="12"/>
+        <path d="M35 21h3m41 0h3" stroke="#fffbcd" stroke-width="6"/>
+      </g>
+    </defs>
+  </svg>
+  <template id="fighter">
+    <svg class="fighter" viewBox="0 0 120 110" aria-hidden="true" fill="var(--player)" stroke="#161334" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="60" cy="102" rx="44" ry="6" fill="#161334" stroke="none" opacity=".35"/>
+      <g fill="#292449">
+        <path d="M40 86L54 89V99Q55 103 48 103H30Q26 94 39 94ZM80 86L66 89V99Q65 103 72 103H90Q94 94 81 94Z"/>
+        <path d="M33 100H51M69 100H87" stroke="#fff7df" stroke-width="3"/>
+      </g>
+      <g class="boxer">
+        <path d="M43 56H77L84 88L65 92L60 86L55 92L36 88Z" fill="var(--gloves)"/>
+        <path d="M40 71H80L81 79H39Z" fill="#fff7df" stroke-width="3"/>
+        <path d="M58 75H62" stroke="#f4ae24"/>
+        <use class="ears" href="#cat"/>
+        <path d="M26 46Q26 18 60 18T94 46Q98 72 60 72T26 46Z"/>
+        <path d="M29 49Q38 62 60 62T91 49Q91 70 60 70T29 49" fill="#471535" opacity=".18" stroke="none"/>
+        <path d="M40 29Q45 25 54 25" stroke="#fff9da" opacity=".75" fill="none"/>
+        <path d="M28 38Q60 30 92 38" fill="none" stroke="var(--gloves)" stroke-width="7"/>
+        <path class="eyes" d="M46 47V52M74 47V52" stroke-width="6"/>
+        <path class="grin" d="M40 50Q46 40 52 50M68 50Q74 40 80 50" fill="none"/>
+        <path class="snout" d="M56 55Q60 53 64 55L60 58Z" stroke-width="2.5" fill="#161334"/>
+        <path d="M55 60Q60 65 65 60" fill="none" stroke-width="3"/>
+        <g class="arm">
+          <use href="#mitt" transform="translate(11 51) rotate(-18 17 20)"/>
+        </g>
+        <g transform="translate(120 0) scale(-1 1)">
+          <g class="arm"><use href="#mitt" transform="translate(11 51) rotate(-18 17 20)"/></g>
+        </g>
+      </g>
+      <path class="cheers" d="M4 13L14 19M19 4L22 12M116 13L106 19M101 4L98 12" stroke="#ffed74" stroke-width="5"/>
+    </svg>
+  </template>
+  <main>
+    <h1>
+      <svg viewBox="0 0 120 102" aria-hidden="true">
+        <g id="glove">
+          <g fill="none" stroke="#ffce55" stroke-width="5" stroke-linecap="round">
+            <path d="M86 14l5-9m10 19 12-6m-5 23 8 1"/>
+          </g>
+          <g transform="rotate(-40 54 50)" stroke="#100d26" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M16 34C26 13 37 10 62 10Q96 10 96 44Q96 78 64 80L29 76Z" fill="var(--shade)"/>
+            <path d="M18 45Q15 26 38 16Q56 8 76 13Q95 18 95 41Q91 59 62 60L31 59Z" fill="var(--leather)"/>
+            <path d="M43 41C54 38 61 47 57 54Q49 70 29 70L19 59Z" fill="var(--leather)"/>
+            <path d="M60 64q9 0 12 8" fill="none"/>
+            <path d="M44 25q12-6 23-4" fill="none" stroke="#fff4db" stroke-width="6"/>
+            <rect x="7" y="32" width="24" height="48" rx="5" fill="var(--shade)"/>
+            <path d="M14 34v43" stroke="var(--leather)" stroke-width="7"/>
+            <rect x="11" y="45" width="16" height="21" rx="3" fill="#fffae7" stroke-width="3"/>
+          </g>
+          <path d="M12 21h14M4 30h15M7 41h6" stroke="var(--leather)" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <span>Word <b>Knockout</b></span>
+      <svg viewBox="0 0 120 102" aria-hidden="true"><use href="#glove"/></svg>
+    </h1>
+
+    <section id="stage" aria-live="polite">
+      <p id="label"></p>
+      <h2 id="headline"></h2>
+      <template id="join"><strong><i>J</i><i>O</i><i>I</i><i>N</i></strong></template>
+      <p id="detail"></p>
+      <button id="retry" hidden>Retry</button>
+    </section>
+    <div id="timer" hidden>
+      <div id="track"><div id="fill"></div></div>
+      <strong id="time"></strong>
+    </div>
+    <form id="sandbox" hidden>
+      <select id="player" aria-label="Demo player"></select>
+      <input id="entry" aria-label="Demo player name or answer" required autocomplete="off" maxlength="40" spellcheck="false">
+      <button id="submit"></button>
+      <button id="start" type="button">Start now</button>
+    </form>
+    <section id="arena">
+      <div class="row"><h2 id="rosterTitle"></h2><strong id="count"></strong></div>
+      <div id="ring">
+        <ol id="players"></ol>
+      </div>
+    </section>
+    <footer>
+      <p>One correct word earns <strong>1 win + 1 point</strong></p>
+      <p>Podium bonus &nbsp; 🥇 <strong>+3</strong> &nbsp; 🥈 <strong>+2</strong> &nbsp; 🥉 <strong>+1</strong></p>
+      <a id="preview" hidden></a>
+    </footer>
+  </main>
+  <script src="../live-answer.js"></script>
+  <script src="game.js"></script>
+  <script src="../back-to-menu.js"></script>
+</body>
+</html>

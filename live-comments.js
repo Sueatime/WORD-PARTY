@@ -20,6 +20,7 @@
 
   // ---- small status badge (green = connected, orange = connecting) ----
   var badge = document.createElement('div');
+  badge.className = 'wp-live-status';
   badge.style.cssText =
     'position:fixed;left:8px;bottom:8px;z-index:99999;padding:4px 10px;' +
     'border-radius:12px;font:12px sans-serif;color:#fff;background:#e67e22;' +
