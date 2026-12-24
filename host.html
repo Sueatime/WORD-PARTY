@@ -199,7 +199,7 @@
     function openVote() {
       var vote = { options: pickVoteOptions(S.game), votes: [0, 0, 0, 0, 0, 0, 0, 0], vote_ends_at: iso(Date.now() + S.vote_secs * 1000), log: "Vote opened" };
       // "Start vote now" replaces the scheduled vote. Closing it sets the next countdown.
-      if (S.game === "Word Knockout") vote.next_vote_at = "";
+      if (isEliminationGame(S.game)) vote.next_vote_at = "";
       patch(vote);
     }
     // The relay closes each vote. This page only steps in if a vote is still open 15 seconds late.

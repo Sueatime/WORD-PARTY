@@ -305,9 +305,10 @@
     }
   }
 
-  function award(player, points, { win = false, roundEnd = false } = {}) {
+  function award(player, points, win = false) {
     player.points += points;
-    if (!demo) window.sendScore(player.name, 'Spelling Bee', points, win, roundEnd);
+    // Only nextSession can request a vote, after the podium has finished.
+    if (!demo) window.sendScore(player.name, 'Spelling Bee', points, win, false);
   }
 
   function resolveAnswer(answer) {
@@ -317,7 +318,7 @@
     attempt = answer;
     if (answer === word.text) {
       player.streak++;
-      award(player, wordPoints, { win: true });
+      award(player, wordPoints, true);
       outcome = 'Correct! +' + wordPoints + ' points · +1 win';
       chime([523, 659, 784], 0.13);
     } else {
@@ -335,7 +336,7 @@
     const champion = players.find(player => !player.rank);
     champion.rank = 1;
     players.sort((a, b) => a.rank - b.rank);
-    players.slice(0, 3).forEach((player, index) => award(player, bonuses[index], { roundEnd: index === 0 }));
+    players.slice(0, 3).forEach((player, index) => award(player, bonuses[index]));
     chime([523, 659, 784, 1047], 0.19);
     startClock(12000);
     render();
@@ -375,6 +376,8 @@
   }
 
   window.liveKeepSymbols = true;
+  // The answer clock is off while the word loads or is spoken.
+  window.wpSessionActive = () => phase === 'prompt' || deadline !== 0;
   window.onLiveComment = (user, text) => {
     if (!demo) comment(user, text);
   };

@@ -526,8 +526,8 @@
       poll(); setInterval(poll, 1500); setInterval(tick, 500);
     }
     // A menu selection bypasses loadGame. Refresh older lists before the iframe
-    // can start Knockout without its session callback.
-    if (typeof isEliminationGame !== "function" || !slug("Word Knockout")) refreshGameList(startStream);
+    // can start either elimination game without its session callback.
+    if (typeof isEliminationGame !== "function" || !slug("Word Knockout") || !slug("Spelling Bee")) refreshGameList(startStream);
     else startStream();
   </script>
 </body>
