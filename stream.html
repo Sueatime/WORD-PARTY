@@ -304,15 +304,44 @@
   </div>
   <script src="live-config.js?v=6"></script>
   <script>
-    var $ = function (i) { return document.getElementById(i) }, S = null, cur = "", EXP = "", shown = "", inMenu = false, lastHint = null;
+    var $ = function (i) { return document.getElementById(i) }, S = null, cur = "", shown = "", inMenu = false, lastHint = null;
     var choosing = false;
+    function loadGame(name, key, retried) {
+      if (key !== cur) return;
+      var folder = slug(name);
+      $("fr").hidden = !folder;
+      $("wait").hidden = !!folder;
+      if (folder) {
+        $("fr").src = folder + "/";
+        return;
+      }
+      // An open stream can have an older game list than the host. Never navigate to "/".
+      $("fr").removeAttribute("src");
+      if (retried) {
+        $("wait").textContent = "Can't find " + name + ". Refresh the stream or choose another game.";
+        return;
+      }
+      $("wait").textContent = "Updating the game list…";
+      var script = document.createElement("script");
+      script.src = "live-config.js?refresh=" + Date.now();
+      script.onload = script.onerror = function () {
+        script.remove();
+        loadGame(name, key, true);
+      };
+      document.head.appendChild(script);
+    }
     function poll() {
       if (choosing) return;
       var previous = cur;
       getState().then(function (s) {
         if (choosing || cur !== previous || !s || !s.game) return;
         var key = s.game + "|" + s.round;
-        if (key !== cur) { cur = key; EXP = slug(s.game); shown = s.game; inMenu = false; $("fr").src = EXP + "/"; $("fr").hidden = false; $("wait").hidden = true }
+        if (key !== cur) {
+          cur = key;
+          shown = s.game;
+          inMenu = false;
+          loadGame(s.game, key, false);
+        }
         S = s; draw();
         if (typeof s.hint_count === "number") {
           if (lastHint === null) lastHint = s.hint_count;
