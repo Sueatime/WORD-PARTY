@@ -306,6 +306,15 @@
   <script>
     var $ = function (i) { return document.getElementById(i) }, S = null, cur = "", shown = "", inMenu = false, lastHint = null;
     var choosing = false;
+    function refreshGameList(done) {
+      var script = document.createElement("script");
+      script.src = "live-config.js?refresh=" + Date.now();
+      script.onload = script.onerror = function () {
+        script.remove();
+        done();
+      };
+      document.head.appendChild(script);
+    }
     function loadGame(name, key, retried) {
       if (key !== cur) return;
       var folder = slug(name);
@@ -322,13 +331,7 @@
         return;
       }
       $("wait").textContent = "Updating the game list…";
-      var script = document.createElement("script");
-      script.src = "live-config.js?refresh=" + Date.now();
-      script.onload = script.onerror = function () {
-        script.remove();
-        loadGame(name, key, true);
-      };
-      document.head.appendChild(script);
+      refreshGameList(function () { loadGame(name, key, true) });
     }
     function poll() {
       if (choosing) return;
@@ -341,6 +344,10 @@
           shown = s.game;
           inMenu = false;
           loadGame(s.game, key, false);
+        } else if (waitingForSession(s)) {
+          deferVote(s);
+          // Keep the scheduled countdown due on this stream until the podium ends.
+          s.vote_ends_at = "";
         }
         S = s; draw();
         if (typeof s.hint_count === "number") {
@@ -351,6 +358,20 @@
           }
         }
       }).catch(function () { });
+    }
+    function waitingForSession(s) {
+      var w = $("fr").contentWindow;
+      return s.vote_ends_at && s.next_vote_at && new Date(s.next_vote_at).getTime() <= Date.now()
+        && s.game === shown && w?.wpLiveRound === s.round && w.wpSessionActive?.();
+    }
+    var deferringVote = null;
+    function deferVote(s) {
+      // An older relay can publish a scheduled ballot on a score. An open
+      // ballot also intercepts chat, so leave the vote due and release chat.
+      var code = null; try { code = localStorage.getItem("wp_code") } catch (e) { }
+      if (!code || deferringVote || s.votes.some(Boolean) || new Date(s.vote_ends_at).getTime() <= Date.now()) return;
+      deferringVote = rpc("set_state", { code: code, patch: { vote_ends_at: "", log: "Vote after final standings" } })
+        .catch(function () { }).finally(function () { deferringVote = null });
     }
     function draw() {
       var sg = shown || S.game; $("gm").textContent = inMenu ? "\uD83C\uDFE0 Choose a game" : ic(sg) + " " + sg;
@@ -445,6 +466,7 @@
       // The game awaits this callback after displaying its final standings.
       if (isEliminationGame(game)) {
         w.wpBeforeNextSession = async function (players) {
+          if (deferringVote) await deferringVote;
           if (!current()) return false;
           var opened = null;
           try {
@@ -500,7 +522,13 @@
       } catch (e) { }
     }
 
-    poll(); setInterval(poll, 1500); setInterval(tick, 500);
+    function startStream() {
+      poll(); setInterval(poll, 1500); setInterval(tick, 500);
+    }
+    // A menu selection bypasses loadGame. Refresh older lists before the iframe
+    // can start Knockout without its session callback.
+    if (typeof isEliminationGame !== "function" || !slug("Word Knockout")) refreshGameList(startStream);
+    else startStream();
   </script>
 </body>
 

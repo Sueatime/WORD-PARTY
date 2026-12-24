@@ -126,9 +126,10 @@
     clock(Math.max(12, 40 - Math.floor(round / 2) * 5) * 1000);
   }
 
-  function award(player, points, win, roundEnd) {
+  function award(player, points, win) {
     player.points += points;
-    if (!demo) window.sendScore(player.name, 'Word Knockout', points, win, roundEnd);
+    // Neither word wins nor podium bonuses finish the session.
+    if (!demo) window.sendScore(player.name, 'Word Knockout', points, win, false);
   }
 
   function resolveRound() {
@@ -149,7 +150,7 @@
     // Break simultaneous eliminations by total response time, then join order.
     players.sort((a, b) => b.points - a.points || a.elapsed - b.elapsed);
     if (players[0].points) {
-      players.slice(0, 3).forEach((player, i) => award(player, bonuses[i], false, i === 0));
+      players.slice(0, 3).forEach((player, i) => award(player, bonuses[i], false));
     }
     clock(12000);
   }
@@ -203,7 +204,7 @@
       player.word = word;
       player.safeOrder = claimed.size;
       player.elapsed += performance.now() - roundStart;
-      award(player, 1, true, false);
+      award(player, 1, true);
       if (demo) $('player').value = active().find(p => !p.word)?.name || '';
     }
     const row = $('seat-' + player.seat);
@@ -217,6 +218,8 @@
   }
 
   window.liveKeepSymbols = true;
+  // The timed lobby, every round and the final standings share one session.
+  window.wpSessionActive = () => deadline !== 0;
   window.onLiveComment = (user, text) => {
     if (!demo) comment(user, text);
   };
